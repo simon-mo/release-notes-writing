@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[test utils] correct wrong typing,26159,internal,Testing,Exclude,Test utility code cleanup with no user impact
+[Test] Add test for /health endpoint on engine failure,26074,internal,Testing,Exclude,Adds test coverage for health endpoint behavior
+[Test] Batch Invariant: Unit test using parameterized backend,27478,internal,Testing,Exclude,Unit test for batch invariant feature
+[Test] Make `test_failure` more stable for batch invariance,27054,internal,Testing,Exclude,Test stability improvement
+[TEST][BUG FIX] Fix DP GPU_ID issue,26442,internal,Testing,Exclude,Fixes test issue not affecting production
+[Tests] conftest: Extending VllmRunner and HfRunner to accept token_ids as input,26295,internal,Testing,Exclude,Test infrastructure enhancement
+[torch.compile] Enable attention and allreduce fusion without custom ops enabled,24604,Performance improvement for torch.compile users without custom ops requirement,Engine Core,Include,Enables fusion optimizations for broader user base - removes custom ops dependency
+[torch.compile] Enable silu_mul_fp8_quant fusion without custom ops enabled,27146,FP8 quantization fusion performance improvement without custom ops,Engine Core,Include,Removes custom ops dependency for FP8 fusion - improves usability
+[torch.compile] fix simple inductor graph partition test,27050,internal,Testing,Exclude,Test fix for inductor graph partition
+[torch.compile] Fix tests for torch==2.9 inductor partition,26116,internal,Testing,Exclude,Test compatibility fix for PyTorch 2.9
+[torch.compile] Make inductor partition rules respect splitting_ops,25845,Improved torch.compile graph partitioning behavior,Engine Core,Borderline,Internal torch.compile improvement - unclear if measurable user impact
+[torch.compile] Passing only necessary compilation config to inductor pass config,27041,internal,Refactoring,Exclude,Internal torch.compile refactoring
+[torch.compile] serialize cudagraph_mode as its enum name instead of value,25868,internal,Refactoring,Exclude,Serialization improvement for internal consistency
+[torch.compile] Unwrap fused_marlin_moe custom op,26739,Enables torch.compile support for Marlin MoE quantization,Engine Core,Borderline,torch.compile compatibility for quantized MoE - may improve usability
+[torch.compile]: Add VLLM_DEBUG_DUMP_PATH environment variable,25651,New environment variable for debugging torch.compile issues,API & Frontend,Borderline,Debugging feature for developers - helps troubleshoot torch.compile problems
+[torchao] Add support for ModuleFqnToConfig using regex,26001,Enhanced torchao quantization configuration with regex support,Quantization,Include,Improves quantization configuration flexibility for torchao users
+[torchao] safetensors integration,25969,torchao models can now be loaded from safetensors format,Quantization,Include,Adds safetensors support for torchao quantized models - important format support
+[TPU] Rename tpu_commons to tpu_inference,26279,internal,Refactoring,Exclude,Module renaming for TPU backend
+[TPU] update TPU benchmark threshold,25713,internal,Testing,Exclude,Updates benchmark thresholds for TPU testing
+[Transform] [Quantization] Add QuTLASS support to vLLM,24440,New QuTLASS quantization backend support,Quantization,Include,Adds new quantization method QuTLASS - expands quantization options

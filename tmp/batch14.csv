@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+"[Model][Bugfix] fix ernie45 vl run failed from shared experts optimization",26885,internal,Model Support,Exclude,Small bug fix for specific model implementation
+"[Model][Bugfix] Fix issues in MiDashengLM implementation for quantized models",25854,internal,Model Support,Exclude,Small bug fix for quantized model implementation
+"[Model][Bugfix] Fix MiDashengLM audio encoder mask by removing incorrect `logical_not`",25925,internal,Model Support,Exclude,Small bug fix for audio encoder implementation
+"[Model][Bugfix]fix ernie45 load failed due to ernie45 eplb code",26684,internal,Model Support,Exclude,Small bug fix for model loading
+"[Model][MiniMax-M2] Support MiniMax-M2 Model",27535,Adds support for MiniMax-M2 multimodal model,Model Support,Include,New model support
+"[Model][Ouro] Support Ouro Model",27794,Adds support for Ouro model,Model Support,Include,New model support
+"[Model][Qwen3VL] Compute `cu_seqlens` on CPU to remove",26496,Removes GPU sync for Qwen3VL by computing cu_seqlens on CPU,Hardware & Performance,Borderline,Performance optimization but unclear magnitude; may reduce GPU sync overhead
+"[Model][VLM] Support Bee-8B Model",27012,Adds support for Bee-8B vision-language model,Model Support,Include,New model support
+"[Model]Improve Qwen3VLMoeForConditionalGeneration packed_modules_mapping",27096,internal,Model Support,Exclude,Internal optimization without clear user-facing impact
+"[ModelOpt] Load w13/w2_input_scale for all experts, nvfp4",26135,internal,Quantization,Exclude,Minor fix for NVFP4 quantization internals
+"[ModelOpt] Remove NVFP4 MoE K%16==0 constraint",26891,Enables NVFP4 quantization for MoE models without K%16==0 constraint,Quantization,Include,Expands model compatibility for NVFP4 quantization
+"[Models] Improve iteration over layers",26425,internal,Refactoring,Exclude,Internal refactoring without user-facing impact
+"[Models][Qwen3VL] Optimise `_validate_and_reshape_mm_tensor`",26426,Performance improvement for Qwen3VL tensor validation,Hardware & Performance,Borderline,Performance optimization but unclear magnitude
+"[Models][Qwen3VL] Speedup `fast_pos_embed_interpolate`",26647,Speeds up position embedding interpolation for Qwen3VL,Hardware & Performance,Borderline,Performance improvement but unclear magnitude
+"[Models][Qwen] Replace `pad` with `cat` for better performance",26486,Performance improvement for Qwen models via operation optimization,Hardware & Performance,Borderline,Performance optimization but unclear magnitude
+"[Models][QwenVL] Remove unnecessary `.contiguous()` calls",27106,internal,Hardware & Performance,Exclude,Minor optimization with minimal user impact
+"[MTP] Refactor mtp predictor to avoid d2h operation",27643,Improves MTP performance by eliminating device-to-host operations,Hardware & Performance,Borderline,Could be significant perf improvement for MTP but needs verification
+"[Multi Modal] Configurable MM Profiling",25631,Adds configuration options for multimodal profiling behavior,API & Frontend,Include,User-facing configuration feature for multimodal memory profiling
+"[Multimodal][Speculative Decoding]Eagle Eagle3 mm support enablement on qwen2.5vl",22872,Enables Eagle/Eagle3 speculative decoding for multimodal models like Qwen2.5-VL,Engine Core,Include,New feature enabling spec decode for vision-language models
+"[New Model] DeepSeek-V3.2 (Rebased to Main)",25896,Adds support for DeepSeek-V3.2 model,Model Support,Include,New major model support

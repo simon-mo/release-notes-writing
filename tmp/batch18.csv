@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[ROCM] Enable CompressedTensorsWNA16,27187,ROCm users can now use CompressedTensorsWNA16 quantization format,Quantization,Include,New quantization format support on ROCm hardware
+[ROCm] enable some tests in entrypoints test groups on AMD,26725,internal,Testing,Exclude,Internal test infrastructure changes
+[ROCM] MoE fp4 CK kernel,26545,Enables FP4 quantization for MoE models on ROCm,Quantization,Include,New FP4 quantization support for MoE models on ROCm
+[ROCm] Split AITER unified attention into its own backend,25507,internal,Refactoring,Exclude,Internal architecture refactoring for ROCm attention backends
+[ROCm] Update AITER branch for ROCm base docker,27586,internal,Dependencies,Exclude,Docker build infrastructure update
+[ROCm] Update Triton Torch and AITER branches for ROCm base Dockerfile,27206,internal,Dependencies,Exclude,Docker build infrastructure update
+[ROCm][Bugfix] Add missing parameter to ROCm backend,26029,internal,Engine Core,Exclude,Small bug fix for ROCm backend
+[ROCm][Bugfix][Model] Fix illegal memory access when running qwen3_moe models with rms_norm (Qwen3-235B-A22B Qwen3-30B-A3B etc.),26192,Fixes crashes for Qwen3 MoE models (235B 30B) on ROCm,Hardware & Performance,Borderline,Fixes critical crashes for specific large models on ROCm but is a bug fix
+[ROCm][Build] Add support for AMD Ryzen AI MAX / AI 300 Series,25908,Adds support for AMD Ryzen AI MAX and AI 300 Series consumer hardware,Hardware & Performance,Include,New hardware platform support for consumer AI accelerators
+[ROCm][FEAT] Fuse DeepSeek shared experts into AITER fused_moe ops,24097,Performance improvement for DeepSeek models on ROCm via fused shared experts,Hardware & Performance,Include,Performance optimization for DeepSeek models on ROCm
+[ROCm][Platform] Add MI308X device id in _ROCM_DEVICE_ID_NAME_MAP,27623,Adds support for MI308X GPU,Hardware & Performance,Borderline,Adds device ID for new GPU but might just be a mapping without functional changes
+[Small] Prevent bypassing media domain restriction via HTTP redirects,26035,Security fix preventing circumvention of media domain restrictions via redirects,API & Frontend,Include,Security improvement for media domain restriction feature
+[small][batch invariance] Rename the env and internal flags to simplify usage,26855,Simplifies batch invariance configuration with clearer environment variable names,API & Frontend,Include,UX improvement that makes batch invariance feature easier to use
+[Spec decode] automatically disable mm for text-only draft models,25667,internal,Engine Core,Exclude,Small automatic behavior improvement for speculative decoding
+[spec decode] Consolidate speculative decode method name for MTP,25232,internal,Refactoring,Exclude,Internal naming consolidation for speculative decoding
+[Spec Decode] Enable efficient speculative decoding with FlashInfer-MLA,25984,Enables speculative decoding with FlashInfer-MLA attention backend,Large Scale Serving & Performance,Include,New feature enabling speculative decoding with MLA attention
+[Spec-Decode] Support piecewise cudagraphs for Eagle head,25109,Adds CUDA graph support for Eagle speculative decoding head,Large Scale Serving & Performance,Include,Performance feature adding CUDA graph support for Eagle
+[Speculators] Move tests + fix integration,27308,internal,Testing,Exclude,Test organization and fixes
+[Stability fix] turn off HMA allocator when connector is set,27592,Prevents crashes when using HMA allocator with KV connector,Engine Core,Include,Stability fix preventing crashes in hybrid allocator + connector configuration
+[Temp fix] Disable torch.compile for Qwen2.5 VL's VisionBlock temporarily,27760,Temporary workaround disabling torch.compile for Qwen2.5 VL VisionBlock,Engine Core,Borderline,Temporary fix that may affect performance but prevents issues with Qwen2.5 VL

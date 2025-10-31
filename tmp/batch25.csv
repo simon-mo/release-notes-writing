@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+OffloadingConnector: Fix GPU block tracking bug,25856,Internal bug fix for GPU block tracking in offloading connector,Engine Core,Exclude,Small bug fix without significant user impact
+Olmo 3 tool parser and tests,26143,Adds tool calling support for Olmo 3 model,Model Support,Include,New model feature enabling tool calling for Olmo 3
+Optimize KV cache distribution for asymmetric pipeline parallelism,25164,Performance optimization for KV cache with asymmetric pipeline parallelism,Large Scale Serving & Performance,Borderline,Performance improvement but lacks specific metrics
+output type conversion fix,27159,Internal type conversion fix,Refactoring,Exclude,Small internal bug fix
+Pruning kernel Core Tests,26727,Internal test improvements,Testing,Exclude,Testing changes only
+Quick fix for IMA with the Prefix Prefill kernel during graph capture,25983,Bug fix for IMA prefix prefill during graph capture,Engine Core,Exclude,Small bug fix
+Re-enable prefill of max model length,24446,Re-enables prefill of sequences up to max model length,Engine Core,Include,Re-enables important user-facing capability
+Reapply "Install pre-built xformers-0.0.32.post2 built with pt-2.9.0",27768,Updates xformers to pre-built version for PyTorch 2.9,Dependencies,Include,Major dependency update for PyTorch 2.9 compatibility
+Reduce the Cuda Graph memory footprint when running with DBO,25779,Reduces CUDA graph memory usage when using DBO,Hardware & Performance,Borderline,Performance improvement without specific metrics
+Refactor MistralTokenizer,26358,Internal tokenizer refactoring,Refactoring,Exclude,Internal refactoring without user impact
+Refactor Transformers backend to use mixins,26906,Internal backend refactoring,Refactoring,Exclude,Internal architectural change
+Remove all cases of `fmt: on/off`,26253,Code quality cleanup,Refactoring,Exclude,Code quality improvement only
+Remove all references to `yapf` as it's no longer used,26251,Internal tooling change,Refactoring,Exclude,Developer tooling change
+remove attn output view kernel,26680,Internal kernel cleanup,Refactoring,Exclude,Internal code cleanup
+Remove last `level` references not removed in #26355,27260,Follow-up cleanup from previous PR,Refactoring,Exclude,Minor cleanup
+Remove LoRA bias support,25807,Breaking change: LoRA bias support removed,API & Frontend,Include,Breaking change affecting users with LoRA bias configurations
+Remove Python 3.9 support ahead of PyTorch 2.9 in v0.11.1,26416,Breaking change: Drops Python 3.9 support,Dependencies,Include,Major breaking change - minimum Python version now 3.10
+Remove redundant cudagraph dispatcher warning,25841,Removes unnecessary warning message,Refactoring,Exclude,Minor UX improvement
+Remove unused imports,26972,Code cleanup,Refactoring,Exclude,Code quality improvement only
+Run mypy on the lowest supported Python version instead of system Python,27048,Internal CI improvement,Testing,Exclude,Internal CI/testing change

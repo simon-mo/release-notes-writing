@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[Docs] add Shanghai Meetup - 2025/10,27545,internal,Documentation,Exclude,Community meetup announcement in docs only
+[Docs] Add Toronto Meetup,25773,internal,Documentation,Exclude,Community meetup announcement in docs only
+[Docs] Edit HF Inference Endpoints documentation,26275,internal,Documentation,Exclude,Documentation improvement with no functional changes
+[Docs] Fix broken table in moe_kernel_features doc,26314,internal,Documentation,Exclude,Documentation formatting fix
+[Docs] Have mergify leave a comment with the docs preview link,26412,internal,Documentation,Exclude,CI/automation improvement for docs preview
+[Docs] Move build.inc into arm.inc,26862,internal,Documentation,Exclude,Documentation reorganization with no functional impact
+[Docs] Reduce custom syntax used in docs,27009,internal,Documentation,Exclude,Documentation quality improvement
+[Docs] reemove the incorrect `enable_reasoning` parameter,27550,internal,Documentation,Exclude,Removes incorrect parameter documentation that may have confused users
+[Docs] Remove API Reference from search index,25949,internal,Documentation,Exclude,Documentation organization change
+[Docs] remove v1 column for embedding models,27446,internal,Documentation,Exclude,Documentation cleanup
+[Docs] Replace `rst` style double-backtick with `md` single-backtick,27091,internal,Documentation,Exclude,Documentation formatting standardization
+[Docs] Replace all explicit anchors with real links,27087,internal,Documentation,Exclude,Documentation quality improvement
+[docs] Resolve transcriptions API TODO,25446,internal,Documentation,Exclude,Documentation update with no functional changes
+[docs] standardize Hugging Face env var to `HF_TOKEN` (deprecates `HUGGING_FACE_HUB_TOKEN`),27020,Deprecates HUGGING_FACE_HUB_TOKEN environment variable in favor of HF_TOKEN standard,Dependencies,Include,Deprecation of environment variable affects users who use the old variable name
+[docs] Update v1 metrics design doc,27332,internal,Documentation,Exclude,Design documentation update
+[Docs][DBO] Add initial doc that describes the DBO implementation,26024,internal,Documentation,Exclude,Added documentation for existing DBO feature
+[Document] Add ms-swift library to rlhf.md,27469,internal,Documentation,Exclude,Documentation addition for integration
+[DP][ray] Support different VLLM_RAY_DP_PACK_STRATEGY,23849,Adds support for configurable data parallel packing strategies with Ray,Large Scale Serving & Performance,Include,New configuration option for Ray-based data parallel deployments
+[DSA][MLA] Tiny refactor on DeepSeek to make it reusable for different backends,26656,internal,Refactoring,Exclude,Internal refactoring with no immediate user impact
+[env] default nixl side port conflicts with kv-event zmq port,25056,Fixes port conflict between NIXL and KV-event ZMQ,Engine Core,Borderline,Bug fix for deployment issue that could cause port conflicts in disaggregated serving

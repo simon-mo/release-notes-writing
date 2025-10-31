@@ -1,1 +1,538 @@
 title,pr_number,user_facing_impact,category,decision,reason
+"[Doc] updating torch.compile doc link",25989,internal,Documentation,Exclude,Documentation link update only
+"[1/N][Platform] Cleanup useless function",26982,internal,Refactoring,Exclude,Internal code cleanup without user impact
+"[AsyncScheduling] Make async overlap work with logprobs",27615,"Enables logprobs support with --async-scheduling flag",Engine Core,Include,Fixes compatibility issue with user-facing async scheduling feature
+"[Attention] Add missing kv cache scale setup",27490,"Fixes potential correctness issue in kv cache scaling",Engine Core,Borderline,Bug fix that may affect model output correctness
+"[Attention] Add MLA prefill backend: trtllm_ragged_attention_deepseek",26397,"New TensorRT-LLM MLA prefill backend for DeepSeek models",Hardware & Performance,Include,New backend option for performance with DeepSeek MLA models
+"[Attention] Fix FlashMLA metadata builder arguments for q_len > 1",27368,internal,Engine Core,Exclude,Small bug fix for edge case
+"[Attention] Implement universal BACKEND_MAP",25900,internal,Refactoring,Exclude,Internal refactoring without direct user impact
+"[Attention] Move Backend enum into registry",25893,internal,Refactoring,Exclude,Internal code organization change
+"[Attention] Register FLASHMLA_SPARSE",26441,"Enables FlashMLA sparse attention support",Engine Core,Borderline,May enable new functionality but unclear if user-facing
+"[Attention] Remove unused reorder_batch method",24463,internal,Refactoring,Exclude,Code cleanup removing unused method
+"[Attention] Tune CUTLASS MLA num_splits",26846,"Performance optimization for CUTLASS MLA backend",Hardware & Performance,Include,Performance tuning for MLA attention backend
+"[Attention][DCP] Support DCP with query length > 1 (MTP) with FA3",25049,"Enables Decode Context Parallel with multi-token prefill using FlashAttention 3",Large Scale Serving & Performance,Include,Significant feature for distributed serving with MTP
+"[Attention][Spec Decode] FlashMLA spec decode support",26541,"Enables speculative decoding with FlashMLA backend",Engine Core,Include,New feature combination enabling spec decode for MLA models
+"[backends][short_conv] CUDA graph piecewise edits",24215,internal,Engine Core,Borderline,CUDA graph improvements may affect performance but unclear if user-visible
+"[Bench] Add DeepSeekV32 to MoE benchmark",25962,internal,Testing,Exclude,Benchmark tooling addition
+"[Benchmark] Add plot utility for parameter sweep",27168,internal,Testing,Exclude,Benchmark visualization tool
+"[Benchmark] Cleanup deprecated nightly benchmark and adjust the docstring for performance benchmark",25786,internal,Testing,Exclude,Benchmark maintenance
+"[Benchmark] Convenience script for multiple parameter combinations",27085,internal,Testing,Exclude,Benchmark tooling improvement
+"[Benchmark] Enable benchmark to run with encoding_format=""bytes""",27467,internal,Testing,Exclude,Benchmark feature addition
+"[Benchmark] Enable MM Embedding benchmarks",26310,internal,Testing,Exclude,Benchmark tooling for multimodal embeddings
+"[Benchmark] Finish documented v0.11.0 deprecation of --endpoint-type",26007,"Removes deprecated --endpoint-type flag from benchmark tool",API & Frontend,Borderline,"Completes previously documented deprecation. Only affects benchmark tool users, not production vLLM usage"
+"[Benchmark] Show E2EL by default for pooling models",27014,internal,Testing,Exclude,"Benchmark tool output change, not production user-facing"
+"[Benchmark] Support benchmark throughput for external launcher DP",25913,internal,Testing,Exclude,"Benchmark tool feature for testing DP configurations"
+"[Benchmark] Support Infinity API",26641,internal,Testing,Exclude,"Benchmark tool compatibility, not production feature"
+"[Benchmark] Use truncation by default for pooling benchmarks",26992,internal,Testing,Exclude,"Benchmark tool default change, not affecting production usage"
+"[Benchmarking] Add disable_shuffle option for dataset loading",26258,internal,Testing,Exclude,"Benchmark tool configuration option"
+"[Benchmarks] Add support for Qwen 3 VL MoE tuning",26419,internal,Testing,Exclude,"Benchmark tool enhancement for model-specific tuning"
+"[Benchmarks] Fix imports in FP8 tuning script",26407,internal,Testing,Exclude,"Small bug fix in benchmark script"
+"[compile] Add enable_prompt_embeds to compile hash",27285,internal,Engine Core,Exclude,"Internal torch.compile correctness fix for cache invalidation"
+"[compile] Add fallback path to AOT compile when serialization fails",27350,"Improves torch.compile robustness with AOT compilation fallback when serialization fails",Engine Core,Include,"User-facing reliability improvement - prevents compilation failures, allows torch.compile to work in more scenarios"
+"[compile] Add patched_fused_scaled_matmul_reduce_scatter",26604,"Enables fused matmul+reduce_scatter kernel in torch.compile",Engine Core,Borderline,"Performance optimization for compiled models with tensor parallelism. May have meaningful impact but unclear from title alone"
+"[compile] Disable dynamo guards check for AOT compilation",27288,internal,Engine Core,Exclude,"Internal torch.compile configuration change"
+"[compile] Enable sequence parallelism for full cuda graph without specifying compile sizes",26681,"Enables sequence parallelism in CUDA graphs without manual compile size configuration",Hardware & Performance,Include,"User experience improvement - removes manual configuration requirement for sequence parallelism with CUDA graphs"
+"[compile] Fix inductor partition config",26645,internal,Engine Core,Exclude,"Internal torch.compile configuration fix"
+"[compile] Turn standalone_compile back on",27460,"Re-enables standalone_compile default behavior for torch.compile",Engine Core,Include,"Default behavior change affecting torch.compile users. May impact compilation behavior and performance"
+"[Compressed Tensors] Always clone output for compile robustness",26849,internal,Quantization,Exclude,"Internal robustness fix for compressed tensors with torch.compile"
+"[Config] Remove Unused Environment Variable VLLM_DISABLE_PAD_FOR_CUDAGRAPH",26743,"Removes unused VLLM_DISABLE_PAD_FOR_CUDAGRAPH environment variable",API & Frontend,Include,"Breaking change - removes environment variable (though marked as unused, users may have set it)"
+"[Core] Change execute_model_with_error_logging() to be a ctx manager",27060,internal,Refactoring,Exclude,"Internal API refactoring, not user-facing"
+"[Core] Don't count preempted tokens in prefix cache hit rate",25787,"Improves accuracy of prefix cache hit rate metric by excluding preempted tokens",Engine Core,Borderline,"Metrics accuracy improvement. Affects monitoring and observability but not functionality"
+"[Core] Early return in SlidingWindowManager.remove_skipped_blocks",27673,internal,Engine Core,Exclude,"Minor performance optimization in internal sliding window logic"
+"[Core] Enable async scheduling for external_launcher mode",27394,"Enables async scheduling for external launcher deployment mode","Engine Core","Include","Enables async scheduling feature for users deploying with external launcher, extends async scheduling to new deployment pattern"
+"[Core] Enable decode of context length equal to max model length",26168,"Allows decoding when context length equals max model length","Engine Core","Include","Removes artificial limitation, allows users to utilize full model context window"
+"[Core] Exposing engine sleep & wake_up state as prometheus metrics",24176,"Adds new Prometheus metrics for engine sleep/wake state monitoring","API & Frontend","Include","New observability metrics for monitoring engine state in production deployments"
+"[Core] GC Debug callback",24829,"internal","Testing","Exclude","Internal debugging tool, not user-facing"
+"[Core] Handle MoE LoRA edge cases",27335,"internal","Engine Core","Exclude","Bug fix for edge cases in MoE LoRA functionality"
+"[Core] Refactor self.model() to call a helper for subclassing.",25084,"internal","Refactoring","Exclude","Internal refactoring to support subclassing patterns"
+"[Core] Relax the LoRA  max rank",26461,"Removes limitation on maximum LoRA rank, allows higher rank LoRAs","Engine Core","Include","Relaxes LoRA rank constraint, expands support for higher rank LoRA adapters"
+"[Core] Remove unused `prev_sampled_token_ids_invalid_indices` input batch field",26514,"internal","Refactoring","Exclude","Code cleanup removing unused internal field"
+"[Core] Reuse empty block lists whenever possible in KVCacheBlocks to mitigate GC costs",24964,"Performance optimization reducing garbage collection overhead","Hardware & Performance","Include","Reduces GC costs by reusing empty block lists, improves memory management performance"
+"[Core] Scheduler: Publish connector events after output",25875,"internal","Engine Core","Exclude","Internal scheduling implementation detail for connector event timing"
+"[Core] Simplify setting new_token_ids in CachedRequestData",26388,"internal","Refactoring","Exclude","Internal code simplification for cached request handling"
+"[Core] Simplify the Dp padding/should ubatch coordination logic",25768,"internal","Refactoring","Exclude","Internal simplification of data parallel padding logic"
+"[Core] Small simplification in `GPUModelRunner._update_states()`",26508,"internal","Refactoring","Exclude","Small internal simplification in model runner"
+"[Core] Streamline some structured output related code",26737,"internal","Refactoring","Exclude","Internal code cleanup for structured outputs"
+"[CORE] Support Prefix Caching with Prompt Embeds",27219,"Enables prefix caching to work with prompt embeddings","Engine Core","Include","Significant feature combination enabling prefix caching for prompt embeds, expands compatibility"
+"[Core][Bookkeeping Optimization] Update against numpy view of is_token_ids tensor",27618,"Minor bookkeeping optimization","Hardware & Performance","Borderline","Bookkeeping optimization using numpy views, unclear if significant user-facing impact"
+"[Core][Easy] Use envs.__getattr__ for all Unify to environment variable access",26810,"internal","Refactoring","Exclude","Internal code standardization for environment variable access"
+"[Core][Hybrid allocator + kv connector 1/n] Enable hybrid allocator + KV cache connector",25712,"Enables hybrid memory allocator with KV cache connector for large-scale deployments","Large Scale Serving & Performance","Include","Major infrastructure feature enabling hybrid allocator with KV connector, important for scaling"
+"[Core][KVConnector] Propagate all tokens on resumed preemptions",24926,"internal","Engine Core","Exclude","Bug fix for token propagation in preemption scenarios"
+"[cpu] Dispatch un-quantized linear to oneDNN/ACL by default for AArch64",27183,"Default behavior change: uses oneDNN/ACL backends for ARM CPUs, improves performance","Hardware & Performance","Include","Changes default linear layer backend for ARM/AArch64, provides performance improvement"
+"[CPU] fix the issue when the node is '-' cause json decode error.",26562,"Bug fix for JSON decode error on CPU backend",Hardware & Performance,Exclude,Small bug fix for edge case in CPU backend
+"[CPU] Refine batch reorder of CPU attention backend",26096,"Performance improvement for CPU attention backend batch reordering",Hardware & Performance,Borderline,Performance improvement for CPU users but no specific metrics provided
+"[cpu][fix] Fix onednn_mm crash on consecutive matmuls with same M,K,N and different dtype",27472,"Bug fix preventing crashes in oneDNN matmul operations",Hardware & Performance,Exclude,Bug fix for specific crash scenario
+"[cpu][perf] Accelerate unquantized-linear for AArch64 through oneDNN/ACL and weight prepack",25948,"Performance acceleration for AArch64 CPU using oneDNN/ACL with weight prepacking",Hardware & Performance,Include,Significant performance improvement for ARM CPU users
+"[cpu][perf] Fix low CPU utilization with VLLM_CPU_OMP_THREADS_BIND on AArch64",27415,"Fixes CPU utilization issue with VLLM_CPU_OMP_THREADS_BIND on AArch64",Hardware & Performance,Borderline,Performance fix for CPU thread binding on ARM that could significantly affect utilization
+"[Cuda2CPU][P/D] Add cuda2cpu support in NixlConnector",24690,"Enables CUDA to CPU KV transfer in disaggregated serving via NixlConnector",Large Scale Serving & Performance,Include,New infrastructure feature enabling heterogeneous CUDA-CPU deployments
+"[Data-parallel] Allow DP>1 for world_size > num_gpus on node (8)",26367,"Allows data parallelism when world size exceeds GPUs per node",Large Scale Serving & Performance,Include,Improves deployment flexibility for distributed scenarios
+"[DCP] Support Decode Context Parallel (DCP) for GQA with FlashAttention",24864,"Enables Decode Context Parallel for GQA models with FlashAttention",Large Scale Serving & Performance,Include,Major distributed inference feature for GQA models
+"[Deepseek v3.2] Optimize top_k_per_row",26763,"Performance optimization for DeepSeek v3.2 top-k operations",Hardware & Performance,Borderline,Model-specific optimization without metrics provided
+"[Deepseek v3.2] Remove extra logics in indexer",26465,"Internal cleanup of indexer logic",Refactoring,Exclude,Internal refactoring without user-facing impact
+"[Deepseek v3.2] Optimize indexer prefill chunking",25999,"Performance improvement for DeepSeek v3.2 prefill chunking",Hardware & Performance,Borderline,Model-specific optimization with unclear impact without metrics
+"[Deepseek-V3.2][Kernel] Integrate cuda indexer k cache gather",26456,"Kernel improvement for DeepSeek v3.2 KV cache gather operations",Hardware & Performance,Borderline,Kernel optimization likely improving performance but no metrics
+"[deepseek] add EP8 FusedMOE config for H200 and B200",26331,"Optimized FusedMoE configurations for DeepSeek models on H200 and B200 GPUs",Hardware & Performance,Include,Hardware-specific optimization for latest NVIDIA GPUs
+"[DeepSeek] Improve performance of DS MLA cache kernel",26132,"Performance improvement for DeepSeek MLA cache operations",Hardware & Performance,Borderline,Performance improvement but no specific metrics provided
+"[deepseek] kernel block size for UniformTypeKVCacheSpecs",26559,"Internal kernel configuration adjustment",Refactoring,Exclude,Internal configuration without clear user impact
+"[Deprecation] Deprecate `LLM.set_tokenizer`",26333,"API method LLM.set_tokenizer is now deprecated",API & Frontend,Include,API deprecation affecting users calling this method
+"[Distributed] Basic set of configuration for large EP deployment on GB200",27328,"Configuration support for large-scale expert parallel deployments on GB200",Hardware & Performance,Include,New hardware support for GB200 GPUs with EP
+"[DOC] [ROCm] Add ROCm quickstart guide",26505,"Documentation only",Documentation,Exclude,Documentation addition
+"[Doc] Add Cambricon MLU support",25942,"Documentation for Cambricon MLU hardware",Documentation,Borderline,May indicate new hardware support added - needs verification
+"[doc] add Context Parallel Deployment doc",26877,"Documentation only",Documentation,Exclude,Documentation addition
+"[Doc] Add documentation for vLLM continuous benchmarking and profiling",25819,internal,Documentation,Exclude,Documentation addition only
+"[Doc] add KAITO to integrations",25521,internal,Documentation,Exclude,Documentation addition only
+"[doc] add Volcengine as a compute sponsor",26477,internal,Documentation,Exclude,Documentation addition only
+"[Doc] Edited minor typo",26266,internal,Documentation,Exclude,Minor typo fix
+"[Doc] Fix links to GH projects",27530,internal,Documentation,Exclude,Link fix only
+"[Doc] Fix minor issues in docs/design/metrics.md",27436,internal,Documentation,Exclude,Minor documentation fix
+"[Doc] Fix numbering sequence in prefix caching",27357,internal,Documentation,Exclude,Documentation formatting fix
+"[Doc] Fixed shape description for fused_batched_moe.py",25668,internal,Documentation,Exclude,Documentation correction
+"[Doc] Improve MM Pooling model documentation",25966,internal,Documentation,Exclude,Documentation improvement only
+"[Doc] Polish example for torchrun dp",25899,internal,Documentation,Exclude,Documentation polishing
+"[Doc] Remove Molmo warning",27527,internal,Documentation,Exclude,Documentation update only
+"[Doc] ruff format remaining Python examples",26795,internal,Documentation,Exclude,Code formatting in docs
+"[Doc] ruff format some Python examples",26767,internal,Documentation,Exclude,Code formatting in docs
+"[Doc] Slight improvement to M2 and beyond",27554,internal,Documentation,Exclude,Documentation improvement
+"[DOC] Update production-stack.md",26177,internal,Documentation,Exclude,Documentation update
+"[DOC][FEATURES][CPU]update cpu feature for v1",27135,internal,Documentation,Exclude,Documentation update
+"[DOC][XPU]update feature parity with Intel GPU",26954,internal,Documentation,Exclude,Documentation update
+"[Docs] Add a start tag to build.inc.md",26747,internal,Documentation,Exclude,Documentation tag addition
+"[Docs] add docs for cuda graph v1",24374,internal,Documentation,Exclude,Documentation addition
+"[Docs] Add moe kernel features doc",25297,internal,Documentation,Exclude,Documentation addition
+[Docs] add Shanghai Meetup - 2025/10,27545,internal,Documentation,Exclude,Community meetup announcement in docs only
+[Docs] Add Toronto Meetup,25773,internal,Documentation,Exclude,Community meetup announcement in docs only
+[Docs] Edit HF Inference Endpoints documentation,26275,internal,Documentation,Exclude,Documentation improvement with no functional changes
+[Docs] Fix broken table in moe_kernel_features doc,26314,internal,Documentation,Exclude,Documentation formatting fix
+[Docs] Have mergify leave a comment with the docs preview link,26412,internal,Documentation,Exclude,CI/automation improvement for docs preview
+[Docs] Move build.inc into arm.inc,26862,internal,Documentation,Exclude,Documentation reorganization with no functional impact
+[Docs] Reduce custom syntax used in docs,27009,internal,Documentation,Exclude,Documentation quality improvement
+[Docs] reemove the incorrect `enable_reasoning` parameter,27550,internal,Documentation,Exclude,Removes incorrect parameter documentation that may have confused users
+[Docs] Remove API Reference from search index,25949,internal,Documentation,Exclude,Documentation organization change
+[Docs] remove v1 column for embedding models,27446,internal,Documentation,Exclude,Documentation cleanup
+[Docs] Replace `rst` style double-backtick with `md` single-backtick,27091,internal,Documentation,Exclude,Documentation formatting standardization
+[Docs] Replace all explicit anchors with real links,27087,internal,Documentation,Exclude,Documentation quality improvement
+[docs] Resolve transcriptions API TODO,25446,internal,Documentation,Exclude,Documentation update with no functional changes
+[docs] standardize Hugging Face env var to `HF_TOKEN` (deprecates `HUGGING_FACE_HUB_TOKEN`),27020,Deprecates HUGGING_FACE_HUB_TOKEN environment variable in favor of HF_TOKEN standard,Dependencies,Include,Deprecation of environment variable affects users who use the old variable name
+[docs] Update v1 metrics design doc,27332,internal,Documentation,Exclude,Design documentation update
+[Docs][DBO] Add initial doc that describes the DBO implementation,26024,internal,Documentation,Exclude,Added documentation for existing DBO feature
+[Document] Add ms-swift library to rlhf.md,27469,internal,Documentation,Exclude,Documentation addition for integration
+[DP][ray] Support different VLLM_RAY_DP_PACK_STRATEGY,23849,Adds support for configurable data parallel packing strategies with Ray,Large Scale Serving & Performance,Include,New configuration option for Ray-based data parallel deployments
+[DSA][MLA] Tiny refactor on DeepSeek to make it reusable for different backends,26656,internal,Refactoring,Exclude,Internal refactoring with no immediate user impact
+[env] default nixl side port conflicts with kv-event zmq port,25056,Fixes port conflict between NIXL and KV-event ZMQ,Engine Core,Borderline,Bug fix for deployment issue that could cause port conflicts in disaggregated serving
+[EPLB] Support ernie4.5-moe,22100,New model support for Ernie 4.5 MoE model,Model Support,Include,New model support is always included per guidelines
+[FA/Chore] Bump vllm-flash-attention,25537,Updated flash-attention dependency version,Dependencies,Borderline,Dependency bump may include performance improvements or bug fixes but unclear without PR details
+[Feat] Adds runai distributed streamer,27230,Integration with Run:ai for distributed model streaming,Large Scale Serving & Performance,Include,New integration enabling distributed serving infrastructure
+[Feature] Add process_weights_after_loading to AttentionImpl,26870,New hook allowing custom weight processing after model loading,API & Frontend,Borderline,Extension point for advanced users/plugin developers - limited general user impact
+[Feature] Add support for naver/splade-v3 (BERT-based sparse embedding model),26339,New model support for SPLADE-v3 sparse embedding model,Model Support,Include,New embedding model support - always included per guidelines
+[Feature] Batch Invariant for R1 TP 8 on Blackwell,27229,Batch invariance optimization for Blackwell GPUs with TP=8,Hardware & Performance,Include,Blackwell hardware support is significant user-facing feature
+[Feature] Batch Invariant: Support DeepGEMM and Blackwell,27127,Extended batch invariance support to DeepGEMM kernels on Blackwell,Hardware & Performance,Include,Performance optimization for new hardware architecture
+[Feature] Change cache.py with pydantic validation,26390,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Change vllm.py with pydantic validation,26726,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] default --extra-body param to disable thinking in vllm bench serve,26784,CLI enhancement to disable thinking tokens in benchmarking by default,API & Frontend,Include,User-facing CLI improvement affecting benchmark behavior
+[Feature] Enable E8M0 by Default on Hopper for DeepGEMM 5% E2E throughput improvement,26197,5% end-to-end throughput improvement on Hopper GPUs via E8M0 format,Hardware & Performance,Include,Measurable performance improvement (5%) with default behavior change
+[Feature] Migrate DeepGEMM API from get_m_alignment_for_contiguous_layout to get_mk_alignment_for_contiguous_layout,26935,API change for DeepGEMM alignment configuration,API & Frontend,Exclude,Internal API refactoring for kernel developers not end users
+[Feature] publisher default set zmq in kv_event config,26915,Changed default publisher to ZMQ for KV event configuration,Engine Core,Borderline,Default configuration change but affects primarily KV connector users
+[Feature] Pydantic validation for speculative.py,27156,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Use pydantic validation in lora.py and load.py configs,26413,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Use pydantic validation in parallel.py config,26417,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[FEATURE]: Use pydantic validation in multimodal.py config,26629,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature]: Use pydantic validation in observability.py config,26637,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature][Kernel]FusedMoE LoRA,21229,LoRA support for MoE models via FusedMoE kernels,Quantization,Include,Enables LoRA adapters with MoE models - significant feature combination
+[Feature][OCP MX] Support mxfp6 and mixed mxfp6-mxfp4,21166,New quantization format support for MXFP6 and mixed MXFP6/MXFP4,Quantization,Include,New quantization format support enabling more flexible precision options
+"[Feature][Quantization] auto_round format add support for regex",24024,"Regex pattern matching support for auto_round quantization configuration",Quantization,Include,"New quantization feature enabling flexible configuration via regex patterns"
+"[Feature][Quantization] auto_round support for mixed bits quantization",23812,"Mixed precision quantization support with auto_round",Quantization,Include,"Significant quantization feature enabling mixed-bit quantization strategies"
+"[Feature][Responses API] Stream Function Call - harmony",24317,"Streaming support for function calls in Responses API",API & Frontend,Include,"User-facing API enhancement enabling streamed function calling"
+"[Flashinfer][gpt-oss] Support FP8-qkv Flashinfer TRTLLM Sinks Attention",25674,"FP8 quantization support for attention with FlashInfer backend",Hardware & Performance,Include,"Performance optimization enabling FP8 attention kernels with FlashInfer"
+"[Frontend] [gpt-oss] Mcp type bug",27689,"internal",API & Frontend,Exclude,"Small bug fix for MCP type handling"
+"[Frontend] [gpt-oss] Tool json call parsing error retry",27675,"Improved reliability for tool calling with automatic retry on parsing errors",API & Frontend,Borderline,"Error handling improvement that enhances tool calling reliability - could be significant for users with tool-heavy workloads"
+"[Frontend] Add vllm bench sweep to CLI",27639,"New CLI command for parameter sweep benchmarking",API & Frontend,Include,"New user-facing CLI tool for benchmarking multiple parameter combinations"
+"[Frontend] Cache chat template kwargs resolution",26227,"Performance optimization for chat template processing",API & Frontend,Borderline,"Caching optimization that could improve chat template performance - unclear magnitude of impact"
+"[Frontend] CompilationConfig overhaul: deprecate use_inductor in favor of backend",26113,"Deprecation of use_inductor parameter in favor of backend parameter for torch.compile configuration",API & Frontend,Include,"Breaking change/deprecation affecting torch.compile users - parameter rename from use_inductor to backend"
+"[Frontend] Consolidate tokenizer init code",26276,"internal",Refactoring,Exclude,"Code consolidation without user-facing impact"
+"[Frontend] Enforce tokenize=False when applying chat template",27205,"Behavior change requiring explicit tokenize=False when applying chat templates",API & Frontend,Include,"Behavior change that standardizes chat template application - may affect existing code"
+"[Frontend] Improve the performance of is_reasoning_end",25735,"Performance optimization for reasoning model token detection",Engine Core,Borderline,"Performance improvement for reasoning models - unclear magnitude of impact"
+"[Frontend] Require flag for loading text and image embeds",27204,"New requirement for explicit flag to enable text/image embeds loading",API & Frontend,Include,"Breaking change requiring --enable-prompt-embeds flag for prompt embeds feature"
+"[FrontEnd] UNREVERT CompilationConfig overhaul: deprecate use_inductor",26502,"internal",API & Frontend,Exclude,"Unrevert of PR #26113 - duplicate commit handling revert/unrevert sequence"
+"[Frontend][1/N] Support FP16 Embedding Base64",26414,"FP16 embedding format support with base64 encoding (fp32 remains default)",API & Frontend,Include,"New embedding format option providing FP16 embeddings for reduced bandwidth"
+"[Frontend][3/N] Support binary embedding response",27066,"Binary embedding response format for embedding models",API & Frontend,Include,"New response format enabling more efficient binary embedding transmission"
+"[Frontend][4/N] Add plugin pooling task",26973,"Plugin system for custom pooling tasks",API & Frontend,Include,"Extensibility feature allowing custom pooling task implementations via plugins"
+"[Frontend][Doc][5/N] Polish encode (pooling) api & Document",25524,"API improvements and documentation for pooling/encoding endpoint",Documentation,Borderline,"API polish that may include user-facing changes alongside documentation improvements"
+"[frontend][gptoss] Add per turn stats into Harmony Context",25061,"internal",API & Frontend,Exclude,"Internal statistics tracking for harmony context without user-facing impact"
+"[Frontend][torch.compile] CompilationConfig Overhaul: name change compilation level to compilation mode",26355,"Deprecation of compilation_level parameter - renamed to compilation_mode",API & Frontend,Include,"Breaking change with parameter rename from compilation_level to compilation_mode for torch.compile configuration"
+"[GPT-OSS] Add support for arrays  at tool message content",25593,"Support for array values in tool message content for OpenAI-compatible API",API & Frontend,Borderline,"Tool calling feature enhancement - may be useful for users with complex tool schemas"
+"[gpt-oss] disable tool server initialization if no tool in request",25790,"internal - skips tool server initialization when not needed",API & Frontend,Exclude,"Small optimization with no direct user-facing impact"
+"[GPT-OSS] Structure_Tag support for gpt-oss tool-call in cot",25515,"Structure tag support for tool calls in chain-of-thought reasoning",API & Frontend,Borderline,"Niche feature for tool calling in CoT scenarios"
+"[gpt-oss] use vLLM instead of openai types for streaming",25186,"internal - refactors type definitions for streaming",Refactoring,Exclude,"Internal refactoring of type system, no user impact"
+"[gpt-oss][1/N] EZ: refactor serving_responses for modularity",26948,"internal - code refactoring for better modularity",Refactoring,Exclude,"Internal code organization, no user-facing changes"
+"[gpt-oss][2/N] Support input_messages in responsesRequest",26962,"Support for input_messages parameter in responses API requests",API & Frontend,Include,"New API feature for responses endpoint - expands API capabilities"
+"[GPTOSS][DP/EP][Marlin] Enable GPTOSS Batched DP/EP using Marlin kernels",25997,"Enables batched data parallel and expert parallel serving with Marlin quantization",Large Scale Serving & Performance,Include,"Significant distributed serving capability with quantization support"
+"[GPTOSS][DP/EP][Marlin] Enable GPTOSS DP/EP using Marlin kernels",25488,"Enables data parallel and expert parallel serving with Marlin quantized models",Large Scale Serving & Performance,Include,"Important distributed serving feature for quantized models"
+"[Graph Partition] pass tests for decorator",26831,"internal - test improvements for graph partition",Testing,Exclude,"Test-only change"
+"[Hardware][AMD] Enable FlexAttention backend on ROCm",26439,"FlexAttention backend support for AMD ROCm GPUs",Hardware & Performance,Include,"New attention backend for AMD hardware - expands hardware compatibility"
+"[Hardware][AMD][Model] Triton MoE tuning configs for GLM-4.6 for MI300X",27323,"internal - performance tuning for GLM-4.6 on AMD MI300X",Hardware & Performance,Exclude,"Model-specific tuning config, no user action required"
+"[Hardware][CPU] Disable torch.compile for RISC-V to prevent APIError",26693,"Compatibility fix for RISC-V CPU platform by disabling torch.compile",Hardware & Performance,Borderline,"Platform compatibility fix - affects RISC-V users but is a workaround"
+"[Hardware][CPU][PowerPC]Disable torch.compile() in toptopk sampling",26987,"Compatibility fix for PowerPC platform in top-k sampling",Hardware & Performance,Exclude,"Platform-specific workaround with limited user base"
+"[Hardware][POWERPC] Disable oneDNN path in vllm/model_executor/layers/utils.py for Powerpc",27422,"Compatibility fix for PowerPC by disabling oneDNN optimization",Hardware & Performance,Exclude,"Minor platform-specific fix"
+"[Harware][AMD][Model] Triton MoE tuning configs for GLM-4.5 for MI350 and MI355",25586,"internal - performance tuning for GLM-4.5 on AMD MI350/MI355",Hardware & Performance,Exclude,"Model-specific tuning config for specific hardware"
+"[Hybrid] Add mamba_block_size to Engine Args",27289,"New configuration parameter mamba_block_size for hybrid Mamba models",Engine Core,Borderline,"Configuration option for hybrid models - useful for advanced users tuning Mamba performance"
+"[Hybrid] Added supports_mamba_prefix_caching Protocol",27339,"internal - protocol definition for Mamba prefix caching support",Engine Core,Exclude,"Internal protocol/interface definition"
+"[Hybrid]: Decouple Kernel Block Size from KV Page Size",24486,"Allows independent configuration of kernel block size and KV cache page size for hybrid models",Engine Core,Include,"Architectural improvement providing more flexibility for hybrid model configuration and potentially better memory utilization"
+"[Input] Remove unused `prompt` field",26097,"internal - code cleanup removing unused field",Refactoring,Exclude,"Code cleanup with no user impact"
+"[issues template] Encourage the author implement their own ideas",26671,"internal - GitHub issue template update",Documentation,Exclude,"Non-code change to GitHub templates"
+"[Kernel] Accelerate solve_tril with TMA (#26746)",26746,"Performance improvement for triangular matrix solver using TMA",Hardware & Performance,Borderline,"Performance optimization for specific kernel operation - needs metrics to determine significance"
+"[Kernel] Add GPTQv2 format support for low-bit or asymmetric quantization, by adapting gptq_gemm (#26092)",26092,"Support for GPTQv2 quantization format with low-bit and asymmetric quantization",Quantization,Include,"New quantization format support - enables users to run GPTQv2 quantized models"
+"[Kernel] Adding split_K implementation for fused_moe_lora (#27291)",27291,"Internal kernel optimization for MoE LoRA",Hardware & Performance,Exclude,"Internal kernel implementation detail without clear user-facing performance metrics"
+"[Kernel] Centralize platform kernel import in `current_platform.import_kernels` (#26286)",26286,internal,Refactoring,Exclude,"Code organization refactoring without user-facing impact"
+"[Kernel] Chunk-aligned mamba2 (#24683)",24683,"Memory alignment optimization for Mamba2 model",Engine Core,Borderline,"Implementation change for Mamba2 - unclear if it provides measurable user benefits"
+"[Kernel] Enable moe LoRA kernel support FP16 (#27468)",27468,"FP16 support for MoE LoRA kernels - enables mixed precision training",Large Scale Serving & Performance,Include,"Adds FP16 precision support for MoE LoRA - expands hardware compatibility and precision options"
+"[Kernel] Lazy import FlashInfer (#26977)",26977,"Reduced startup time through lazy loading of FlashInfer",Engine Core,Borderline,"Startup time optimization - impact depends on magnitude of improvement"
+"[Kernel][Model] Tune fused_moe Triton configs for Qwen3-30B A3/A3B on H100 (FP8/BF16) (#26268)",26268,"Performance tuning for Qwen3-30B on H100 with FP8/BF16",Hardware & Performance,Borderline,"Model-specific hardware tuning - include if performance gains are significant"
+"[Kernel][Moe Configs] Add more tuned triton configs for ExpertsInt8 and FP8 (#25858)",25858,"Performance tuning for INT8 and FP8 MoE kernels",Hardware & Performance,Borderline,"Kernel tuning for quantized MoE - include if performance gains are documented"
+"[Kernel][MoE] Add MoE tunings for GLM 4.6-FP8 and GLM 4.5 Air on NVidia B200 (#26818)",26818,"Performance tuning for GLM 4.5/4.6 on B200 hardware",Hardware & Performance,Borderline,"Model-specific B200 tuning - include if significant performance improvement"
+"[Kernel][Performance] Fuse float cast and renormalize to topk softmax kernel (#26717)",26717,"Kernel fusion optimization for topk softmax",Hardware & Performance,Exclude,"Internal kernel optimization without documented user-facing performance metrics"
+"[Kernels] Modular kernel refactor (#24812)",24812,internal,Refactoring,Exclude,"Code refactoring for kernel modularity - no user-facing changes"
+"[KV cache] Fix lmcache connector (#27681)",27681,"Bug fix for LMCache connector integration",Engine Core,Exclude,"Bug fix for existing feature"
+"[KV offload] Enable CPU KV offload on CUDA alike Platforms (#27770)",27770,"Enables KV cache offloading to CPU on CUDA-like platforms for larger context support",Large Scale Serving & Performance,Include,"New infrastructure feature - allows users to handle larger contexts by offloading to CPU memory"
+"[KVConnector] Add metrics to Prometheus-Grafana dashboard (#26811)",26811,"Adds KVConnector observability metrics to Prometheus/Grafana",API & Frontend,Include,"Monitoring improvement - helps users track KVConnector performance and health"
+"[KVConnector] Migrate the LMCache integration code to be vLLM native (#25542)",25542,internal,Refactoring,Exclude,"Internal refactoring of LMCache integration - no user-facing changes"
+"[KVConnector][Metrics] Aggregate scheduler-side KVConnectorStats (#26046)",26046,"Internal metrics aggregation for KVConnector",API & Frontend,Exclude,"Internal metrics improvement - no direct user-facing impact"
+"[Llama4] [multimodal] Fix misplaced dtype cast of `cos_sin_cache` in `Llama4VisionRotaryEmbedding` (#25889)",25889,"Bug fix for Llama4 vision model embeddings",Model Support,Exclude,"Small bug fix for Llama4 model - not a major feature"
+"[Log] Optimize DeepGEMM Missing Log (#26106)",26106,"Improved logging for DeepGEMM initialization",API & Frontend,Exclude,"Logging improvement - reduces noise in logs"
+"[Log] Optimize Log for FP8MOE (#25709)",25709,"Improved logging for FP8 MoE operations",API & Frontend,Exclude,"Logging improvement - reduces log verbosity"
+[Log] Optimize Startup Log,26601,Improved startup logging output,Engine Core,Borderline,Logging improvements can enhance UX and debugging but impact may be minor
+[Log] Optimize Startup Log,26740,Further startup logging optimization,Engine Core,Borderline,Additional logging improvements - unclear if significant without checking PR
+[LoRA] LoRA cuda graph specialization,25914,Performance improvement for LoRA inference via CUDA graph specialization,Hardware & Performance,Include,Significant performance optimization for LoRA users
+[Lora]Load tuned multi-lora kernel configs from json files,26319,Enables loading pre-tuned multi-lora kernel configurations from JSON files,API & Frontend,Include,Adds configuration flexibility for multi-lora performance tuning
+[Mamba][KVCacheManager] Simplify kv cache manage logic for mamba + MTP,25119,internal,Refactoring,Exclude,Internal code simplification with no direct user-facing impact
+[Metrics] [KVConnector] Add connector prefix cache hit rate stats,26245,Added metrics tracking for KV connector prefix cache hit rates,Large Scale Serving & Performance,Include,New observability metrics help users monitor distributed serving performance
+[Metrics] Add test for multi-modal cache stats logging,26588,internal,Testing,Exclude,Test addition only - no user-facing changes
+[Metrics] Log multi-modal cache stats and fix reset,26285,Improved logging of multimodal cache statistics with bug fix,API & Frontend,Borderline,Better observability for multimodal models but might be minor enhancement
+[MLA] Bump FlashMLA,27354,Updated FlashMLA dependency version,Dependencies,Borderline,Dependency update - impact depends on changes in new FlashMLA version
+[MM] Add text-only mode for Qwen3-VL,26000,Added text-only inference mode for Qwen3-VL model,Model Support,Include,New feature allowing Qwen3-VL to run without vision inputs
+[MM] Move Qwen3Omni MRoPE impl to model file,26608,internal,Refactoring,Exclude,Code reorganization with no user-facing impact
+[MM] Optimize memory profiling for scattered multimodal embeddings,25810,Reduced memory overhead during profiling for multimodal models with scattered embeddings,Hardware & Performance,Include,Performance/memory optimization for multimodal model initialization
+[MM][Bugfix] Replace `PatchEmbed`'s conv3d to linear layer,27418,Fixed multimodal model implementation for better compatibility,Model Support,Borderline,Bug fix that may affect correctness or performance - should verify PR details
+[MM][Core] Decouple ViT backend from LM backend,27061,internal,Refactoring,Exclude,Architecture refactoring for better code organization - no user-facing impact
+[MM][Doc] Add documentation for configurable mm profiling,26200,internal,Documentation,Exclude,Documentation only - no functional changes
+[Model] Add DeepSeek-V3.1 reasoning parser (split from PR #24972),25589,Added reasoning output parsing support for DeepSeek-V3.1,Model Support,Include,New feature enabling reasoning/CoT output for DeepSeek-V3.1
+[Model] Add FlexOlmo model implementation,24923,Support for FlexOlmo model architecture,Model Support,Include,New model support - always include new models
+[Model] Add MoE support for NemotronH,25863,Added MoE (Mixture of Experts) support for NemotronH model,Model Support,Include,Significant new feature for NemotronH model
+[Model] Add num_cached_tokens for PoolingRequestOutput,27378,Added num_cached_tokens field to PoolingRequestOutput API,API & Frontend,Include,API enhancement providing cache statistics for pooling/embedding models
+[Model] Add reasoning_parser and tool_parser for Ernie45 thinking,25027,Added reasoning and tool calling parsers for Ernie45 model,Model Support,Include,New features enabling CoT reasoning and tool use for Ernie45
+[Model] Add support for LightOnOCR,26916,New OCR model support,Model Support,Include,New model support adds user-facing capability
+[Model] Add support for ModernBertForTokenClassification,26340,New token classification model support,Model Support,Include,New model architecture variant for token classification tasks
+[Model] Allow passing custom number of max tiles to Nano 2 VL,26403,Configurable max tiles parameter for Nano 2 VL model,Model Support,Include,User-facing configuration option for multimodal model flexibility
+[Model] Always use Transformers backend for PaliGemma and Gemma3-MM,26715,Backend implementation change for PaliGemma and Gemma3-MM,Model Support,Borderline,Backend change may affect behavior/performance but unclear user impact
+[Model] Apply shared experts overlap optimization to all models with shared experts,26145,Performance optimization for MoE models with shared experts,Hardware & Performance,Include,Performance improvement applicable to multiple models with shared experts
+[Model] CLIP Embedding Support,26010,New CLIP embedding model support,Model Support,Include,New embedding model type for vision tasks
+[Model] Define merge_by_field_config MM interface (R-T),26260,Internal interface definition,Refactoring,Exclude,Internal refactoring with no direct user impact
+[Model] Define merge_by_field_config MM interface (U-Z),26261,Internal interface definition,Refactoring,Exclude,Internal refactoring with no direct user impact
+[Model] Deprecate `merge_by_field_config=False`,27551,Deprecation of merge_by_field_config=False parameter,API & Frontend,Include,Breaking change - deprecation affects users who set this to False
+[Model] EVS support for nano_nemotron_vl,26269,Enhanced Video Streaming support for Nano Nemotron VL,Model Support,Include,New feature support for multimodal model
+[Model] Fix Skywork R1V mlp,26673,Bug fix for Skywork R1V model MLP layer,Model Support,Exclude,Small bug fix for specific model
+[Model] Fix Qwen3VL and Qwen3Omni after torch.compile changes,27705,Bug fix to restore functionality after torch.compile changes,Model Support,Exclude,Bug fix to restore compatibility
+[Model] Fix Qwen3VL mm mapping,27027,Bug fix for Qwen3VL multimodal mapping,Model Support,Exclude,Bug fix for specific model
+[Model] Fixed stream generator for gpt-oss + spec-decoding,26027,Bug fix for streaming with speculative decoding,API & Frontend,Exclude,Bug fix without new functionality
+[Model] Gemma3: Fix GGUF loading and quantization,26189,Enables GGUF quantization support for Gemma3,Model Support,Borderline,Bug fix that enables quantization format - may be significant if previously broken
+[Model] Introduce Kimi Linear to vLLM,27809,New Kimi model support,Model Support,Include,New model support
+[Model] Lfm2Moe,26344,New Lfm2Moe model support,Model Support,Include,New MoE model support
+[Model] Move `vision_feature_select_strategy` into `resolve_visual_encoder_outputs`,25938,Internal code refactoring,Refactoring,Exclude,Code refactoring without user-facing impact
+[Model] MTP fallback to eager for DeepSeek v32,25982,Internal fallback behavior for DeepSeek v32,Model Support,Exclude,Internal optimization fallback without user-facing impact
+[Model] Remove MotifForCausalLM,25866,Removal of Motif model support,Model Support,Include,Breaking change - model removal affects users relying on this model
+"[Model] Revert PR #26715: Restore custom PaliGemma and Gemma3-MM impl…",27309,"Restores custom implementations for PaliGemma and Gemma3-MM models, reverting to previous behavior",Model Support,Include,"Reverting to custom implementations can affect model behavior and compatibility for these models"
+"[Model] Siglip Embedding Support",27324,"Adds embedding support for Siglip models",Model Support,Include,"New model embedding capability"
+"[Model] Siglip2 Model Support",27566,"Adds support for Siglip2 model",Model Support,Include,"New model support"
+"[Model] Supplement to PR 24862: Pass param prefix to LLMHead",25805,internal,Refactoring,Exclude,"Internal parameter passing implementation detail"
+"[Model] Support nested structures for TensorSchema",26212,"Enables nested structure support in tensor schema",Engine Core,Borderline,"May enable new capabilities but unclear if directly user-facing"
+"[Model] Upstream Deepseek-OCR model",27247,"Adds support for Deepseek-OCR model",Model Support,Include,"New model support"
+"[Model] Use `merge_by_field_config` for MM models (A-C)",26073,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (D-F)",26076,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (G)",26117,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (H-L)",26230,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (InternVL family)",26153,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (Llava family)",26280,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use `merge_by_field_config` for MM models (Ovis family)",26308,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use merge_by_field_config for MM models (M-N)",26710,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use merge_by_field_config for MM models (O-P)",26776,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use merge_by_field_config for MM models (Qwen series)",27546,internal,Refactoring,Exclude,"Internal refactoring to use common config interface, no user-facing change"
+"[Model] Use the same fused_moe configs for all H200 devices",23642,"Unifies MoE kernel configs for all H200 devices for consistent performance",Hardware & Performance,Include,"Performance optimization for H200 hardware"
+"[Model][0/N] Improve all pooling task | clean up",25817,internal,Refactoring,Exclude,"Cleanup commit, no functional changes"
+"[Model][2/N] Improve all pooling task | Support multi-vector retrieval",25370,"Adds multi-vector retrieval support for pooling tasks",Model Support,Include,"New feature enabling multi-vector retrieval for embedding/pooling models"
+"[Model][Bugfix] fix ernie45 moe 300B SharedFusedMoE output tuple",27316,"Fixes output tuple issue in Ernie45 MoE 300B model",Model Support,Exclude,"Small bug fix for specific model"
+"[Model][Bugfix] fix ernie45 vl run failed from shared experts optimization",26885,internal,Model Support,Exclude,Small bug fix for specific model implementation
+"[Model][Bugfix] Fix issues in MiDashengLM implementation for quantized models",25854,internal,Model Support,Exclude,Small bug fix for quantized model implementation
+"[Model][Bugfix] Fix MiDashengLM audio encoder mask by removing incorrect `logical_not`",25925,internal,Model Support,Exclude,Small bug fix for audio encoder implementation
+"[Model][Bugfix]fix ernie45 load failed due to ernie45 eplb code",26684,internal,Model Support,Exclude,Small bug fix for model loading
+"[Model][MiniMax-M2] Support MiniMax-M2 Model",27535,Adds support for MiniMax-M2 multimodal model,Model Support,Include,New model support
+"[Model][Ouro] Support Ouro Model",27794,Adds support for Ouro model,Model Support,Include,New model support
+"[Model][Qwen3VL] Compute `cu_seqlens` on CPU to remove",26496,Removes GPU sync for Qwen3VL by computing cu_seqlens on CPU,Hardware & Performance,Borderline,Performance optimization but unclear magnitude; may reduce GPU sync overhead
+"[Model][VLM] Support Bee-8B Model",27012,Adds support for Bee-8B vision-language model,Model Support,Include,New model support
+"[Model]Improve Qwen3VLMoeForConditionalGeneration packed_modules_mapping",27096,internal,Model Support,Exclude,Internal optimization without clear user-facing impact
+"[ModelOpt] Load w13/w2_input_scale for all experts, nvfp4",26135,internal,Quantization,Exclude,Minor fix for NVFP4 quantization internals
+"[ModelOpt] Remove NVFP4 MoE K%16==0 constraint",26891,Enables NVFP4 quantization for MoE models without K%16==0 constraint,Quantization,Include,Expands model compatibility for NVFP4 quantization
+"[Models] Improve iteration over layers",26425,internal,Refactoring,Exclude,Internal refactoring without user-facing impact
+"[Models][Qwen3VL] Optimise `_validate_and_reshape_mm_tensor`",26426,Performance improvement for Qwen3VL tensor validation,Hardware & Performance,Borderline,Performance optimization but unclear magnitude
+"[Models][Qwen3VL] Speedup `fast_pos_embed_interpolate`",26647,Speeds up position embedding interpolation for Qwen3VL,Hardware & Performance,Borderline,Performance improvement but unclear magnitude
+"[Models][Qwen] Replace `pad` with `cat` for better performance",26486,Performance improvement for Qwen models via operation optimization,Hardware & Performance,Borderline,Performance optimization but unclear magnitude
+"[Models][QwenVL] Remove unnecessary `.contiguous()` calls",27106,internal,Hardware & Performance,Exclude,Minor optimization with minimal user impact
+"[MTP] Refactor mtp predictor to avoid d2h operation",27643,Improves MTP performance by eliminating device-to-host operations,Hardware & Performance,Borderline,Could be significant perf improvement for MTP but needs verification
+"[Multi Modal] Configurable MM Profiling",25631,Adds configuration options for multimodal profiling behavior,API & Frontend,Include,User-facing configuration feature for multimodal memory profiling
+"[Multimodal][Speculative Decoding]Eagle Eagle3 mm support enablement on qwen2.5vl",22872,Enables Eagle/Eagle3 speculative decoding for multimodal models like Qwen2.5-VL,Engine Core,Include,New feature enabling spec decode for vision-language models
+"[New Model] DeepSeek-V3.2 (Rebased to Main)",25896,Adds support for DeepSeek-V3.2 model,Model Support,Include,New major model support
+"[NIXL] Add support for MLA caches with different latent dim",25902,"Support for MLA caches with varying latent dimensions in NIXL disaggregated serving",Large Scale Serving & Performance,Include,"Infrastructure change enabling MLA model support in disaggregated serving"
+"[NIXL] Ignore abort on already-finished request",25067,"internal - better error handling for abort on finished requests",Large Scale Serving & Performance,Exclude,"Internal error handling improvement, no user-facing impact"
+"[NIXL] Improve request_finished() debug logs",25665,"internal - logging improvement",Large Scale Serving & Performance,Exclude,"Debug logging improvement, no user-facing impact"
+"[NIXL] Increase default KV block eviction timeout on P",25897,"Increased default timeout for KV block eviction in disaggregated prefill node",Large Scale Serving & Performance,Borderline,"Default behavior change that might affect stability but is internal tuning parameter"
+"[Nixl] Minor refactor to handshake related metadata",26410,"internal - refactoring",Refactoring,Exclude,"Internal refactoring, no user-facing impact"
+"[NIXL] Terminate handshake listener thread in shutdown",26404,"internal - cleanup improvement",Large Scale Serving & Performance,Exclude,"Internal cleanup, no user-facing impact"
+"[NIXL] use Host buffer to support TP_ratio > 1 for XPU",27140,"Enable NIXL disaggregated serving with different TP ratios on XPU",Large Scale Serving & Performance,Include,"Enables new capability for XPU users in disaggregated serving with heterogeneous TP"
+"[NIXL][BUGFIX] delay done_recving queue cleanup to bottom of get_finished",27297,"internal - bug fix for queue cleanup timing",Large Scale Serving & Performance,Exclude,"Internal bug fix, no user-facing impact"
+"[NIXL][HeteroTP]Enable KV transfer from HND prefill to NHD decode",26556,"Support heterogeneous TP for KV transfer between different head dimensions",Large Scale Serving & Performance,Include,"New infrastructure capability enabling heterogeneous TP in disaggregated serving"
+"[NIXL][Misc] Expose metrics from NIXL for logging to CLI",25388,"NIXL metrics exposed via CLI for observability",API & Frontend,Include,"New observability feature for users running disaggregated serving"
+"[NIXL][non-cuda] Add install script for nixl with non-cuda ucx",25959,"Installation support for NIXL on non-CUDA platforms",Dependencies,Borderline,"Installation improvement for non-CUDA users, but specific deployment scenario"
+"[NIXL][XPU] update name of nixl wheel",27631,"internal - packaging change",Dependencies,Exclude,"Internal packaging change, no user-facing impact"
+"[NVIDIA] [Perf] Update to leverage flashinfer trtllm FP4 MOE throughput kernel",26714,"Performance improvement for FP4 MoE models on NVIDIA GPUs via FlashInfer",Hardware & Performance,Include,"Performance improvement for quantized MoE models"
+"[NVIDIA] Add support for cudnn fp4 gemm via flashinfer",26107,"FP4 GEMM support via cuDNN through FlashInfer on NVIDIA GPUs",Quantization,Include,"New quantization backend option for NVIDIA GPUs"
+"[NVIDIA] Blackwell Family",24673,"Support for NVIDIA Blackwell GPU family",Hardware & Performance,Include,"Major new hardware support"
+"[NVIDIA] flashinfer TRTLLM attention prefill token limit",25998,"internal - configuration parameter for attention prefill",Hardware & Performance,Exclude,"Internal configuration parameter, no user-facing impact"
+"[openai] Fix missing tool usage check (system message)",24768,"Fix tool usage validation with system messages in OpenAI API",API & Frontend,Exclude,"Small bug fix with limited impact"
+"[P/D] [NixlConnector] kv load recovery integration",26171,"KV load recovery capability for resilient disaggregated serving",Large Scale Serving & Performance,Include,"Significant reliability improvement for disaggregated serving"
+"[P/D] Dynamic `kv_output_aggregator` collect size",26734,"Dynamic buffer sizing for KV output aggregation in disaggregated serving",Large Scale Serving & Performance,Borderline,"Performance optimization for disaggregated serving, internal tuning parameter"
+"[P/D] KVConnector for decode benchmarking",25986,"internal - benchmarking infrastructure",Testing,Exclude,"Testing/benchmarking infrastructure, not a user-facing feature"
+[P/D] NIXL Updates,25844,Updates to NIXL distributed serving system,Large Scale Serving & Performance,Borderline,Vague title - need to check PR for specific user-facing changes
+[Perf] Add H100 fused MoE config,25398,Performance tuning for MoE models on H100 GPUs,Hardware & Performance,Include,Hardware-specific performance optimization for H100
+[PERF] [Qwen3-next] Speed up gated RMSNorm,26207,Performance improvement for Qwen3-next model,Hardware & Performance,Include,Model-specific performance optimization for Qwen3-next
+[Perf] Add decode full-graph support to FlashInfer-MLA backend,26313,Enables CUDA graph for decode phase in MLA attention,Engine Core,Include,Significant performance feature for MLA models
+[Perf] Cache vllm.env.__getattr__ result to avoid recomputation,26146,internal,Refactoring,Exclude,Internal caching optimization without user-visible impact
+[perf] Enable concurrent execution of shared_experts and selected_experts in qwen3-next,27578,Concurrent execution of expert types for better performance in Qwen3-next,Hardware & Performance,Include,Significant dual-stream performance improvement for Qwen3-next
+[Perf] Exploit out-of-band buffers in shm_broadcast,26961,Optimization for distributed communication,Large Scale Serving & Performance,Borderline,Internal optimization - unclear if user-visible performance gain
+[Perf] Fix and reapply move apply w8a8 block fp8 linear to class,25696,internal,Refactoring,Exclude,Code organization fix for FP8 quantization
+[Perf] Optimize reshape_and_cache CUDA Kernel,25955,Improved KV cache kernel performance,Engine Core,Include,Core kernel optimization affecting all models
+[PERF] Qwen3-next MTP speedup (change bool mask indexing to index_select / index_copy to reduce d2h),26437,Reduces device-to-host transfers for Qwen3-next MTP,Hardware & Performance,Include,Performance optimization reducing GPU-CPU synchronization for Qwen3-next
+[Perf] Remove hardcoded num_warps=1,26183,internal,Refactoring,Exclude,Minor kernel tuning parameter fix
+[perf] Use CPU tensor to reduce GPU->CPU sync,25884,Reduces GPU-CPU synchronization overhead,Engine Core,Include,Performance optimization reducing sync points
+[Perf][Async Scheduling] Remove CPU->GPU sync in dummy_run,27455,Removes unnecessary synchronization in async scheduling,Engine Core,Include,Performance improvement for async scheduling mode
+[Perf][Easy] Early stop in request_block_hasher,26112,internal,Refactoring,Exclude,Minor optimization in internal hashing logic
+[Performance] Dual stream execution of shared_experts and selected_experts inside FusedMoE,26440,Enables concurrent execution of expert types in MoE models,Hardware & Performance,Include,Significant performance feature for MoE models via dual streams
+[Performance][LoRA] add context varying params to 'do_not_specialize' in fused moe lora,27445,internal,Engine Core,Exclude,Internal fix for kernel specialization with LoRA
+[Platform] allow platform to init dp group,22243,internal,Engine Core,Exclude,Platform extensibility without direct user impact
+[Platform][CI] Added OOT platform interface e2e test that running on Ascend NPU,25470,internal,Testing,Exclude,Test infrastructure for Ascend NPU platform
+[Plugin] Make plugin group clear,26757,internal,Refactoring,Exclude,Code cleanup for plugin system
+[Prefix Cache] Use LoRA name for consistent KV-cache block hashing,27211,Fixes prefix caching correctness when using LoRA adapters,Engine Core,Include,Important correctness fix for LoRA + prefix caching interaction
+"[Quantization/NVFP4] Speed up TRTLLM NVFP4 MOE weight loading and fix K/V scale loading for MLA Attn",25968,"Faster weight loading for NVFP4 quantized MoE models, fixed K/V scale loading for MLA attention",Quantization,Include,"Performance improvement in weight loading for NVFP4 quantization, affects users using NVFP4-quantized models"
+"[Quantization] [Performance] Enable Marlin GEMM kernels for the calibration-free RTN-based quantization",26051,"Marlin GEMM kernels now available for RTN quantization, enabling better performance",Quantization,Include,"Enables high-performance Marlin kernels for RTN quantization, significant performance improvement"
+"[Quantization] Automatically infer AWQ `modules_to_not_convert` field",26909,"AWQ quantization automatically determines which modules to skip, reducing manual configuration",Quantization,Include,"UX improvement - reduces configuration burden for AWQ quantization users"
+"[Qwen3-Next] Add tuned MoE config for Qwen3-Next FP8 on H100 tp2",26887,"Performance tuning for Qwen3-Next FP8 on H100 with TP=2",Hardware & Performance,Borderline,"Model-specific performance tuning, no specific metrics provided"
+"[Qwen][ROCm] Flash Attention Rotary Embeddings",24642,"ROCm support for Flash Attention with rotary embeddings for Qwen models",Hardware & Performance,Include,"Hardware compatibility improvement for ROCm users with Qwen models"
+"[Refactor] move tool parsing logic from protocol.py to the tool parser",27383,internal,Refactoring,Exclude,"Internal code organization, no user-facing impact"
+"[Refactor] Optimize FP8 MOE Backend Choice and Log",26044,internal,Refactoring,Exclude,"Internal optimization and logging improvements, no user-facing impact"
+"[Refactor] Refactor FP8 & INT8 Quant Folder inside `w8a8`",25293,internal,Refactoring,Exclude,"Code organization refactoring, no user-facing impact"
+"[Refactor]: Use M-RoPE interface directly while defining model class instead of maintaining model specific M-RoPE implementation in mrope.py",24172,internal,Refactoring,Exclude,"Internal refactoring to simplify M-RoPE implementation, no user-facing impact"
+"[Refactor][Kernel] support loading kernel from other place",25823,"Potential extensibility for loading kernels from external sources",Refactoring,Borderline,"Could enable custom kernel loading, but unclear if exposed to users"
+"[Refactor]Reduce duplicate code in serving_chat",26627,internal,Refactoring,Exclude,"Code quality improvement, no user-facing impact"
+"[Renderer] Clean up renderer code",26216,internal,Refactoring,Exclude,"Code cleanup, no user-facing impact"
+"[Renderer] Move Processor out of AsyncLLM",24138,internal,Refactoring,Exclude,"Internal architecture change, no user-facing impact"
+"[Renderer] Move Processor out of LLMEngine",26165,internal,Refactoring,Exclude,"Internal architecture change, no user-facing impact"
+"[ResponseAPI] Further polish message serialization and unit tests",26728,internal,API & Frontend,Exclude,"Internal improvement with tests, no user-facing impact"
+"[ResponseAPI] Simplify input/output message serialization",26620,internal,API & Frontend,Exclude,"Internal simplification, no user-facing impact"
+"[responsesAPI] add better error messaging for long prompts",25724,"Improved error messages when prompts exceed limits",API & Frontend,Include,"UX improvement - better error messages help users debug prompt length issues"
+"[responsesAPI][bugfix] serialize harmony messages",26185,internal,API & Frontend,Exclude,"Bug fix for internal message serialization"
+"[ROCm] [Doc] Update ROCm installation docs",27327,internal,Documentation,Exclude,"Documentation update only"
+"[ROCm] [VL] [Bugfix] Fix vit flash attn dispatcher logic for ROCm",26104,internal,Hardware & Performance,Exclude,"Small bug fix for ROCm vision-language models"
+[ROCM] Enable CompressedTensorsWNA16,27187,ROCm users can now use CompressedTensorsWNA16 quantization format,Quantization,Include,New quantization format support on ROCm hardware
+[ROCm] enable some tests in entrypoints test groups on AMD,26725,internal,Testing,Exclude,Internal test infrastructure changes
+[ROCM] MoE fp4 CK kernel,26545,Enables FP4 quantization for MoE models on ROCm,Quantization,Include,New FP4 quantization support for MoE models on ROCm
+[ROCm] Split AITER unified attention into its own backend,25507,internal,Refactoring,Exclude,Internal architecture refactoring for ROCm attention backends
+[ROCm] Update AITER branch for ROCm base docker,27586,internal,Dependencies,Exclude,Docker build infrastructure update
+[ROCm] Update Triton Torch and AITER branches for ROCm base Dockerfile,27206,internal,Dependencies,Exclude,Docker build infrastructure update
+[ROCm][Bugfix] Add missing parameter to ROCm backend,26029,internal,Engine Core,Exclude,Small bug fix for ROCm backend
+[ROCm][Bugfix][Model] Fix illegal memory access when running qwen3_moe models with rms_norm (Qwen3-235B-A22B Qwen3-30B-A3B etc.),26192,Fixes crashes for Qwen3 MoE models (235B 30B) on ROCm,Hardware & Performance,Borderline,Fixes critical crashes for specific large models on ROCm but is a bug fix
+[ROCm][Build] Add support for AMD Ryzen AI MAX / AI 300 Series,25908,Adds support for AMD Ryzen AI MAX and AI 300 Series consumer hardware,Hardware & Performance,Include,New hardware platform support for consumer AI accelerators
+[ROCm][FEAT] Fuse DeepSeek shared experts into AITER fused_moe ops,24097,Performance improvement for DeepSeek models on ROCm via fused shared experts,Hardware & Performance,Include,Performance optimization for DeepSeek models on ROCm
+[ROCm][Platform] Add MI308X device id in _ROCM_DEVICE_ID_NAME_MAP,27623,Adds support for MI308X GPU,Hardware & Performance,Borderline,Adds device ID for new GPU but might just be a mapping without functional changes
+[Small] Prevent bypassing media domain restriction via HTTP redirects,26035,Security fix preventing circumvention of media domain restrictions via redirects,API & Frontend,Include,Security improvement for media domain restriction feature
+[small][batch invariance] Rename the env and internal flags to simplify usage,26855,Simplifies batch invariance configuration with clearer environment variable names,API & Frontend,Include,UX improvement that makes batch invariance feature easier to use
+[Spec decode] automatically disable mm for text-only draft models,25667,internal,Engine Core,Exclude,Small automatic behavior improvement for speculative decoding
+[spec decode] Consolidate speculative decode method name for MTP,25232,internal,Refactoring,Exclude,Internal naming consolidation for speculative decoding
+[Spec Decode] Enable efficient speculative decoding with FlashInfer-MLA,25984,Enables speculative decoding with FlashInfer-MLA attention backend,Large Scale Serving & Performance,Include,New feature enabling speculative decoding with MLA attention
+[Spec-Decode] Support piecewise cudagraphs for Eagle head,25109,Adds CUDA graph support for Eagle speculative decoding head,Large Scale Serving & Performance,Include,Performance feature adding CUDA graph support for Eagle
+[Speculators] Move tests + fix integration,27308,internal,Testing,Exclude,Test organization and fixes
+[Stability fix] turn off HMA allocator when connector is set,27592,Prevents crashes when using HMA allocator with KV connector,Engine Core,Include,Stability fix preventing crashes in hybrid allocator + connector configuration
+[Temp fix] Disable torch.compile for Qwen2.5 VL's VisionBlock temporarily,27760,Temporary workaround disabling torch.compile for Qwen2.5 VL VisionBlock,Engine Core,Borderline,Temporary fix that may affect performance but prevents issues with Qwen2.5 VL
+[test utils] correct wrong typing,26159,internal,Testing,Exclude,Test utility code cleanup with no user impact
+[Test] Add test for /health endpoint on engine failure,26074,internal,Testing,Exclude,Adds test coverage for health endpoint behavior
+[Test] Batch Invariant: Unit test using parameterized backend,27478,internal,Testing,Exclude,Unit test for batch invariant feature
+[Test] Make `test_failure` more stable for batch invariance,27054,internal,Testing,Exclude,Test stability improvement
+[TEST][BUG FIX] Fix DP GPU_ID issue,26442,internal,Testing,Exclude,Fixes test issue not affecting production
+[Tests] conftest: Extending VllmRunner and HfRunner to accept token_ids as input,26295,internal,Testing,Exclude,Test infrastructure enhancement
+[torch.compile] Enable attention and allreduce fusion without custom ops enabled,24604,Performance improvement for torch.compile users without custom ops requirement,Engine Core,Include,Enables fusion optimizations for broader user base - removes custom ops dependency
+[torch.compile] Enable silu_mul_fp8_quant fusion without custom ops enabled,27146,FP8 quantization fusion performance improvement without custom ops,Engine Core,Include,Removes custom ops dependency for FP8 fusion - improves usability
+[torch.compile] fix simple inductor graph partition test,27050,internal,Testing,Exclude,Test fix for inductor graph partition
+[torch.compile] Fix tests for torch==2.9 inductor partition,26116,internal,Testing,Exclude,Test compatibility fix for PyTorch 2.9
+[torch.compile] Make inductor partition rules respect splitting_ops,25845,Improved torch.compile graph partitioning behavior,Engine Core,Borderline,Internal torch.compile improvement - unclear if measurable user impact
+[torch.compile] Passing only necessary compilation config to inductor pass config,27041,internal,Refactoring,Exclude,Internal torch.compile refactoring
+[torch.compile] serialize cudagraph_mode as its enum name instead of value,25868,internal,Refactoring,Exclude,Serialization improvement for internal consistency
+[torch.compile] Unwrap fused_marlin_moe custom op,26739,Enables torch.compile support for Marlin MoE quantization,Engine Core,Borderline,torch.compile compatibility for quantized MoE - may improve usability
+[torch.compile]: Add VLLM_DEBUG_DUMP_PATH environment variable,25651,New environment variable for debugging torch.compile issues,API & Frontend,Borderline,Debugging feature for developers - helps troubleshoot torch.compile problems
+[torchao] Add support for ModuleFqnToConfig using regex,26001,Enhanced torchao quantization configuration with regex support,Quantization,Include,Improves quantization configuration flexibility for torchao users
+[torchao] safetensors integration,25969,torchao models can now be loaded from safetensors format,Quantization,Include,Adds safetensors support for torchao quantized models - important format support
+[TPU] Rename tpu_commons to tpu_inference,26279,internal,Refactoring,Exclude,Module renaming for TPU backend
+[TPU] update TPU benchmark threshold,25713,internal,Testing,Exclude,Updates benchmark thresholds for TPU testing
+[Transform] [Quantization] Add QuTLASS support to vLLM,24440,New QuTLASS quantization backend support,Quantization,Include,Adds new quantization method QuTLASS - expands quantization options
+"[unrevert] Add batch invariant kernel override for FlashInfer backend [2/n]",26373,"Enables batch invariant kernel optimizations for FlashInfer backend improving performance consistency",Hardware & Performance,Include,"Performance feature that affects FlashInfer backend users"
+"[UX] Add FlashInfer as default CUDA dependency",26443,"FlashInfer becomes the default CUDA attention backend dependency",Dependencies,Include,"Major default dependency change affecting all CUDA users"
+"[UX] Replace VLLM_ALL2ALL_BACKEND with --all2all-backend",26732,"Breaking change: environment variable replaced with CLI flag for all2all backend configuration",API & Frontend,Include,"Breaking change in configuration interface"
+"[UX] Speedup DeepGEMM warmup with heuristics",25619,"Faster startup time for DeepGEMM through warmup optimization with heuristics",Hardware & Performance,Include,"User-visible startup performance improvement"
+"[UX] Support nested dicts in hf_overrides",25727,"Enhanced configuration flexibility allowing nested dictionaries in hf_overrides parameter",API & Frontend,Borderline,"Configuration enhancement but unclear user impact magnitude"
+"[V0 deprecation] Remove QKVCrossParallelLinear implementation",26475,"V0 architecture cleanup: removes QKVCrossParallelLinear (V0-only code)",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove vllm.worker and update according imports",25901,"V0 architecture cleanup: removes vllm.worker module",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove VLLM_USE_V1 from docs and scripts",26336,"V0 architecture cleanup: removes VLLM_USE_V1 environment variable from documentation and scripts",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove VLLM_USE_V1 from tests",26341,"V0 architecture cleanup: removes VLLM_USE_V1 from test code",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove V0 executors",27142,"V0 architecture cleanup: removes V0 executor implementations",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove V0 metrics code",27215,"V0 architecture cleanup: removes V0 metrics implementation",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation] Remove vestigial V0 logits_processors.py file",27601,"V0 architecture cleanup: removes unused V0 logits_processors.py",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 deprecation] Remove VLLM_USE_V1 usage in config module",27784,"V0 architecture cleanup: removes VLLM_USE_V1 from config module",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V0 Deprecation][Models] Remove all V0 condition for mm embeddings merge",25331,"V0 architecture cleanup: removes V0 conditional code for multimodal embeddings",V0 Deprecation,Include,"Part of V0 deprecation effort"
+"[V1] [Hybrid] Mamba2 Automatic Prefix Caching",25752,"Enables automatic prefix caching for Mamba2 hybrid models improving performance for repeated prompts",Engine Core,Include,"New feature enabling prefix caching for Mamba2 models"
+"[V1] [Hybrid] Remove code to override default CUDA graph configuration",26226,"Internal cleanup: removes CUDA graph configuration override code for hybrid models",Refactoring,Exclude,"Internal code cleanup without user impact"
+"[V1] [Hybrid] Some additional clean-up in Mamba2 prefix caching",26222,"Internal cleanup: code quality improvements for Mamba2 prefix caching",Refactoring,Exclude,"Code cleanup without user-facing changes"
+"[V1] [P/D] Add Support for KV Load Failure Recovery",19330,"Adds automatic recovery from KV cache load failures in distributed prefill/decode scenarios improving reliability",Large Scale Serving & Performance,Include,"Important reliability feature for distributed serving"
+"[V1] address post issues related to #20059 (part 1); cascade attention reenable by default",23046,"Cascade attention re-enabled by default after addressing issues",Engine Core,Include,"Default behavior change for attention mechanism"
+"[V1] Logit processors for rejection sampler",19482,"Adds logit processor support for rejection sampling enabling better sampling control",Engine Core,Include,"New sampling feature for V1 engine"
+"[V1][Metrics][Plugin] Add plugin support for custom `StatLoggerBase` implementations",22456,"Plugin support for custom metrics/logging implementations",API & Frontend,Include,"New plugin system feature enabling custom metrics logging, user-facing extensibility"
+"[V1][Spec Decode] Fix greedy temperature detection after sampler refactor",27077,internal,Engine Core,Exclude,"Bug fix for spec decode temperature detection, minor fix"
+"[V1][spec decode] return logprobs for spec decoding",26060,"Speculative decoding now returns logprobs",API & Frontend,Include,"New feature enabling logprobs output with speculative decoding"
+"[VLM] Add Qwen3-VL generation test",25185,internal,Testing,Exclude,"Test addition, no user impact"
+"[VLM] Update Qwen3-VL max_num_video_tokens calculation for configurable video profiling",25557,"Improved video token calculation for configurable profiling in Qwen3-VL",Model Support,Borderline,"Affects Qwen3-VL video handling and memory profiling, unclear if significantly user-facing"
+"[VLM][Refactor] Remove useless func `get_input_positions` in `MRotaryEmbedding`",27088,internal,Refactoring,Exclude,"Code cleanup, no user impact"
+"[WideEP][P/D] Add usage stats for DP+EP and KV Connector",26836,"Usage statistics and monitoring for DP+EP and KV Connector",Large Scale Serving & Performance,Borderline,"Metrics feature for distributed serving, useful for monitoring large deployments"
+"[XPU] Update latest IPEX 2.8 release",27735,"Intel XPU support updated to IPEX 2.8",Dependencies,Include,"Major dependency update for Intel hardware users"
+"[XPU] Upgrade NIXL to remove CUDA dependency",26570,"NIXL on Intel XPU no longer requires CUDA",Hardware & Performance,Include,"Significant for Intel XPU users, removes unnecessary CUDA dependency"
+"[XPU][bugfix] fix rope for llama4 and deepseek",25145,internal,Model Support,Exclude,"Bug fix for RoPE on XPU hardware, not significant"
+"[XPU]Fix xpu spec decoding UTs, avoid using cuda graph",25847,internal,Testing,Exclude,"Test fix, no user impact"
+"`FusedMoE` support for the Transformers backend",22650,"FusedMoE now supported in Transformers backend",Engine Core,Include,"Enables FusedMoE kernels for Transformers backend, performance improvement"
+"`use_aot_compile` should respect `VLLM_DISABLE_COMPILE_CACHE`",27698,"AOT compile now respects VLLM_DISABLE_COMPILE_CACHE flag",Engine Core,Borderline,"Fixes configuration flag consistency for AOT compilation, affects users using compile features"
+"AArch64 CPU Docker pipeline",26931,"Docker support for AArch64/ARM64 CPU",Hardware & Performance,Include,"Infrastructure improvement enabling ARM deployment"
+"Add @noooop to codeowner for pooling models",26652,internal,Documentation,Exclude,"Repository maintenance, no user impact"
+"Add @pavanimajety to .github/codeowners",27213,internal,Documentation,Exclude,"Repository maintenance, no user impact"
+"Add batch invariant kernel override for FlashInfer backend [2/n]",25769,"Batch invariant kernel support for FlashInfer backend",Engine Core,Include,"Performance optimization feature for FlashInfer backend"
+"Add bias handling to CPUFusedMOE kernel",26289,"CPU FusedMoE kernel now supports bias handling",Hardware & Performance,Include,"Feature enhancement for CPU MoE inference"
+"Add documentation for granite 4 tool calling",26175,internal,Documentation,Exclude,"Documentation only, no functional change"
+"Add EAGLE-3 Speculative Decoding Support for Qwen3 MoE",26485,"EAGLE-3 speculative decoding support for Qwen3 MoE models",Model Support,Include,"New feature enabling faster inference with spec decode for Qwen3 MoE"
+"Add explicit pooling classes for the Transformers backend",25322,"Adds pooling support for Transformers backend","API & Frontend",Include,"Infrastructure enhancement for Transformers backend pooling models"
+"Add filtering for chat template kwargs",25794,"Enables filtering of chat template keyword arguments","API & Frontend",Include,"User-facing feature improving chat template handling and configuration"
+"Add flashinfer-build.sh and register precompiled cu128 wheel in Dockerfile",25782,"Adds CUDA 12.8 precompiled wheel support","Dependencies",Include,"Deployment improvement - adds precompiled CUDA 12.8 wheel for easier installation"
+"Add gather_indexer_k_quant_cache kernel",25931,"New kernel for DeepSeek indexer K-cache performance","Hardware & Performance",Include,"Performance kernel for DeepSeek model KV cache operations"
+"Add Hugging Face Inference Endpoints guide to Deployment docs",25886,"internal","Documentation",Exclude,"Documentation only"
+"Add load pattern configuration guide to benchmarks",26886,"internal","Documentation",Exclude,"Documentation only"
+"Add more dims for batch invariant shims",27489,"Extends batch invariant support to additional tensor dimensions","Hardware & Performance",Include,"Extends batch invariant feature to support more use cases"
+"Add more libraries to rlhf.md",26374,"internal","Documentation",Exclude,"Documentation only"
+"Add Olmo 3 reasoning parser",26054,"Adds reasoning/thinking output parsing for OLMo 3 model","Model Support",Include,"New model feature - enables reasoning mode for OLMo 3"
+"Add option to restrict media domains",25783,"Security feature to restrict allowed media domains for multimodal inputs","API & Frontend",Include,"Security feature allowing domain whitelisting for multimodal content"
+"Add Phi4FlashForCausalLM to _PREVIOUSLY_SUPPORTED_MODELS",25832,"internal","Refactoring",Exclude,"Internal model registry bookkeeping"
+"Add Qwen3-Omni moe thinker",25550,"Adds thinking/reasoning capability for Qwen3-Omni MoE models","Model Support",Include,"Enables reasoning mode for Qwen3-Omni MoE"
+"add SLA information into comparison graph for vLLM Benchmark Suite",25525,"internal","Testing",Exclude,"Benchmark tooling enhancement"
+"Add support for the /rerank endpoint in vllm bench serve",26602,"Adds rerank endpoint benchmarking capability","Testing",Borderline,"Benchmark tool feature - useful for users testing rerank performance but not core functionality"
+"Add SwigluOAI implementation for CPUFusedMOE",26347,"Adds SwigluOAI activation support to CPU MoE kernels","Hardware & Performance",Include,"CPU performance - extends CPU MoE kernel to support SwigluOAI activation function"
+"Add tests for chunked prefill and prefix cache with causal pooling models",26526,"internal","Testing",Exclude,"Test addition only"
+"Add topk logits torch op for DS3.2.",25945,"Performance optimization for DeepSeek 3.2 top-k operation","Hardware & Performance",Include,"Optimized top-k kernel for DeepSeek 3.2 inference performance"
+"Add TRL example notebook to RLHF docs",26346,"internal","Documentation",Exclude,"Documentation only"
+"add(v1): RequestStatesStats to RequestOutput",24947,"Adds request state statistics to RequestOutput for observability","API & Frontend",Include,"Observability feature - exposes request state statistics in output"
+"Add: Support for multiple hidden layers in Eagle3",26164,"Enhances Eagle3 speculative decoding to support multiple hidden layers","Engine Core",Include,"Feature enhancement for Eagle3 speculative decoding architecture"
+"Added MoE configs for llama 4, H200 device with tp=4/8 tuning",26837,"Performance optimization for Llama 4 on H200 with TP=4/8",Hardware & Performance,Include,"Tuned MoE configs provide performance improvements for Llama 4 on H200 hardware"
+"Added test_top_k_per_row to test-pipeline.yaml.",26569,internal,Testing,Exclude,"Test infrastructure change, not user-facing"
+"Adding the test-amd.yaml for test definitions for the AMD backend. (alternative PR)",26718,internal,Testing,Exclude,"Test infrastructure setup, not user-facing"
+"Adding Warmup to Benchmark Serving",26943,"Benchmark serving now includes warmup phase",API & Frontend,Borderline,"Affects benchmark utility behavior; may be relevant for users running benchmarks but not core serving functionality"
+"Adjusted the model order of the model registration file",26798,internal,Refactoring,Exclude,"Internal code organization, no user impact"
+"Adjusting AMD test composition 2025-10-14",26852,internal,Testing,Exclude,"Test infrastructure adjustment, not user-facing"
+"AOT Compilation for torch.compile (Bundled)",24274,"Enables ahead-of-time compilation for torch.compile with bundled artifacts",Engine Core,Include,"Major feature enabling AOT compilation, significant for deployment and performance"
+"Avoid division by zero in cache DS MLA kernel",26174,"Fixes potential crash in DeepSeek MLA cache kernel",Engine Core,Exclude,"Small bug fix for edge case in DeepSeek MLA kernel"
+"Bugfix - pass 'max_num_tokens_padded' into 'moe_lora_align_block_size'",27311,"Fixes MoE LoRA parameter handling",Engine Core,Exclude,"Small bug fix for MoE LoRA internal logic"
+"Bump actions/stale from 10.0.0 to 10.1.0",26272,internal,Dependencies,Exclude,"CI/CD dependency update, not runtime dependency"
+"Bump Flashinfer to v0.4.0",26326,"Updates FlashInfer to v0.4.0 with performance and feature improvements",Dependencies,Include,"Major version update of key attention backend dependency"
+"Cache the environment variable check for batch invariance",26510,"Minor performance improvement in batch invariance checks",Engine Core,Exclude,"Internal optimization with minimal user-visible impact"
+"Change size of single CUDA graph for CI to 4",26089,internal,Testing,Exclude,"CI configuration change, not user-facing"
+"chore: remove unused marker",26890,internal,Refactoring,Exclude,"Code cleanup, no functional changes"
+"Cleanup code after Python 3.10 upgrade",26520,internal,Refactoring,Exclude,"Code cleanup following Python version upgrade, no user impact"
+"Code quality improvements: version update, type annotation enhancement, and enum usage simplification",27581,internal,Refactoring,Exclude,"Code quality improvements with no functional changes"
+"Convert formatting to use `ruff` instead of `yapf` + `isort`",26247,internal,Refactoring,Exclude,"Developer tooling change, no user impact"
+"CP: make correct_attn_out robust to 4‑D views and fix Triton arg binding",26509,"Improves robustness of Context Parallel attention output handling",Engine Core,Borderline,"Fixes Context Parallel edge cases with 4D tensor views; unclear how often users encounter this"
+"create is_in_the_same_node on cpu",26832,"Improves CPU distributed setup detection",Hardware & Performance,Exclude,"Internal infrastructure for CPU, not directly user-facing"
+"Deepseek-v3 Batch Invariant on 8xH100",26609,"Enables batch invariance optimization for DeepSeek v3 on 8xH100",Hardware & Performance,Include,"Performance feature enabling consistent results across batch sizes for DeepSeek v3"
+Disable FlashInfer sampler by default,26859,Default behavior change - FlashInfer sampler now disabled by default,Engine Core,Include,Changes default behavior affecting all users
+disable graph partition in custom op,26952,internal,Engine Core,Exclude,Internal implementation detail for torch.compile custom operations
+docs: wrong command in structured_outputs README,26677,internal,Documentation,Exclude,Minor documentation typo fix
+Don't allow `typos` to fix by default,26785,internal,Testing,Exclude,Development tooling configuration change
+EAGLE 3: Fix preamble so that measured speedup over Eagle 1 becomes 32% instead of 5% on MTBench,25916,EAGLE 3 speculative decoding now achieves 32% speedup over EAGLE 1 on MTBench (previously only 5%),Engine Core,Include,Significant performance improvement with concrete metrics (32% speedup)
+Enable `RMSNorm` substitution for Transformers backend,26353,RMSNorm optimization for models using Transformers backend,Engine Core,Borderline,Performance optimization for Transformers backend but unclear user impact magnitude
+Feature/video support in random mm dataset,25963,internal,Testing,Exclude,Benchmark dataset infrastructure for testing
+Granite 4.0 quark quantization support,26944,Adds quark quantization support for Granite 4.0 models,Quantization,Include,New quantization method support for specific model family
+Ignore large reformatting PRs in `git blame`,26690,internal,Refactoring,Exclude,Development tooling for git blame
+Install pre-built xformers-0.0.32.post2 built with pt-2.9.0,27598,Xformers 0.0.32.post2 pre-built binaries for PyTorch 2.9.0 compatibility,Dependencies,Include,Important dependency update for PyTorch 2.9 compatibility
+Kernel-override Determinism [1/n],25603,Deterministic execution support for kernel overrides,Engine Core,Borderline,Adds determinism support but unclear scope and user impact
+kernels/moe test pruning,27053,internal,Testing,Exclude,Test cleanup and pruning
+llama4_vision_rope: add HIP override to accept (q, k) and avoid (positions, q, k) mismatch,26790,Fixes Llama 4 Vision rotary embeddings on AMD/ROCm hardware,Hardware & Performance,Borderline,Platform-specific fix for AMD users but may be critical for that platform
+Lower severity of log when model info cache misses due to exception,26917,internal,Refactoring,Exclude,Logging verbosity adjustment
+Mirroring changes in test-pipeline.yaml into test-amd.yaml,27242,internal,Testing,Exclude,Test infrastructure synchronization
+Mirroring the test definitions (2025-10-22),27362,internal,Testing,Exclude,Test infrastructure synchronization
+Move query quantization to attention layer for Flashinfer & Triton,26534,internal,Quantization,Exclude,Internal refactor of quantization implementation without user-facing changes
+Move`VllmConfig` from `config/__init__.py` to `config/vllm.py`,25271,internal,Refactoring,Exclude,Code organization refactor
+Nemotron Nano V2 VL + EVS Video Support,27107,Adds support for Nemotron Nano V2 VL model with EVS video support,Model Support,Include,New vision-language model with video capabilities
+Notice for deprecation of AutoAWQ,26820,AutoAWQ quantization format deprecated in favor of other quantization methods,Dependencies,Include,Important deprecation notice for users relying on AutoAWQ
+OffloadingConnector: Fix GPU block tracking bug,25856,Internal bug fix for GPU block tracking in offloading connector,Engine Core,Exclude,Small bug fix without significant user impact
+Olmo 3 tool parser and tests,26143,Adds tool calling support for Olmo 3 model,Model Support,Include,New model feature enabling tool calling for Olmo 3
+Optimize KV cache distribution for asymmetric pipeline parallelism,25164,Performance optimization for KV cache with asymmetric pipeline parallelism,Large Scale Serving & Performance,Borderline,Performance improvement but lacks specific metrics
+output type conversion fix,27159,Internal type conversion fix,Refactoring,Exclude,Small internal bug fix
+Pruning kernel Core Tests,26727,Internal test improvements,Testing,Exclude,Testing changes only
+Quick fix for IMA with the Prefix Prefill kernel during graph capture,25983,Bug fix for IMA prefix prefill during graph capture,Engine Core,Exclude,Small bug fix
+Re-enable prefill of max model length,24446,Re-enables prefill of sequences up to max model length,Engine Core,Include,Re-enables important user-facing capability
+Reapply "Install pre-built xformers-0.0.32.post2 built with pt-2.9.0",27768,Updates xformers to pre-built version for PyTorch 2.9,Dependencies,Include,Major dependency update for PyTorch 2.9 compatibility
+Reduce the Cuda Graph memory footprint when running with DBO,25779,Reduces CUDA graph memory usage when using DBO,Hardware & Performance,Borderline,Performance improvement without specific metrics
+Refactor MistralTokenizer,26358,Internal tokenizer refactoring,Refactoring,Exclude,Internal refactoring without user impact
+Refactor Transformers backend to use mixins,26906,Internal backend refactoring,Refactoring,Exclude,Internal architectural change
+Remove all cases of `fmt: on/off`,26253,Code quality cleanup,Refactoring,Exclude,Code quality improvement only
+Remove all references to `yapf` as it's no longer used,26251,Internal tooling change,Refactoring,Exclude,Developer tooling change
+remove attn output view kernel,26680,Internal kernel cleanup,Refactoring,Exclude,Internal code cleanup
+Remove last `level` references not removed in #26355,27260,Follow-up cleanup from previous PR,Refactoring,Exclude,Minor cleanup
+Remove LoRA bias support,25807,Breaking change: LoRA bias support removed,API & Frontend,Include,Breaking change affecting users with LoRA bias configurations
+Remove Python 3.9 support ahead of PyTorch 2.9 in v0.11.1,26416,Breaking change: Drops Python 3.9 support,Dependencies,Include,Major breaking change - minimum Python version now 3.10
+Remove redundant cudagraph dispatcher warning,25841,Removes unnecessary warning message,Refactoring,Exclude,Minor UX improvement
+Remove unused imports,26972,Code cleanup,Refactoring,Exclude,Code quality improvement only
+Run mypy on the lowest supported Python version instead of system Python,27048,Internal CI improvement,Testing,Exclude,Internal CI/testing change
+Run:ai model streamer add GCS package support,24909,Adds GCS package support for Run:ai model streaming,Dependencies,Borderline,Enables GCS storage backend for Run:ai users; depends on usage of Run:ai streaming
+scheduler.py: Update the name of the default scheduler.,26758,internal,Refactoring,Exclude,Just updating internal scheduler name; no functional impact
+Separate MLAAttention class from Attention,25103,internal,Refactoring,Exclude,Internal code refactoring for MLA attention; no user-facing changes
+Silu v2,25074,Potential performance improvement for SiLU activation,Hardware & Performance,Borderline,Could provide performance benefits but title unclear on magnitude; need PR details
+Stop mergify from keeping stale PRs alive,26169,internal,Testing,Exclude,CI/CD configuration change; not user-facing
+Support `set` in the CLI generation,27031,Adds support for set type in CLI argument generation,API & Frontend,Borderline,Small CLI UX improvement; enables set data type in command line
+Support Anthropic API /v1/messages Endpoint,22627,Adds compatibility with Anthropic's /v1/messages API endpoint,API & Frontend,Include,Major API feature enabling Anthropic API compatibility for vLLM
+Support block size of 256 used by Intel HPU,26883,Enables Intel HPU with block size of 256,Hardware & Performance,Include,Expands Intel HPU hardware compatibility with different KV cache block size
+Support expert parallel in Transformers backend,26162,Enables expert parallelism for MoE models in Transformers backend,Engine Core,Include,Significant feature enabling EP parallelism strategy for Transformers backend
+Support expert parallel load balancing in Transformers backend,26287,Adds load balancing for expert parallel in Transformers backend,Engine Core,Include,Performance improvement for expert parallel workloads
+support flashinfer_fp4 moe for 5090 gpu,26669,Enables FlashInfer FP4 MoE support for RTX 5090 GPU,Hardware & Performance,Include,Adds support for new RTX 5090 consumer GPU with FP4 quantization
+Support llama3 eagle3 head with llama4 verifier,25961,Enables Eagle3 speculative decoding with mixed Llama3/Llama4 models,Engine Core,Include,Enables cross-model version speculative decoding configuration
+Support RL online quantization with torchao,23014,Enables online quantization for RL workloads using torchao,Quantization,Include,New quantization method for reinforcement learning use cases
+Test Prompt Embeds/LoRA compatibility and Enable LoRA Support for OPT Models,25717,Adds LoRA adapter support for OPT model family,Model Support,Include,Extends LoRA functionality to OPT models
+Tidy `vllm/config/__init__.py` to only add classes and functions,26405,internal,Refactoring,Exclude,Code organization cleanup; no functional changes
+Update `Optional[x]` -> `x | None` and `Union[x, y]` to `x | y`,26633,internal,Refactoring,Exclude,Code modernization for type hints; no functional changes
+Update `pre-commit` hook versions,26591,internal,Testing,Exclude,Dev tooling update; not user-facing
+Update `ruff` pre-commit hooks version,26255,internal,Testing,Exclude,Dev tooling update; not user-facing
+Update base image to 22.04 (jammy),26065,Updates Docker base image from Ubuntu 20.04 to 22.04,Dependencies,Include,Important for users deploying via Docker; newer OS version with updated dependencies
+Update coveragerc and add codecov.yml for path fixes,26435,internal,Testing,Exclude,Testing infrastructure change; not user-facing
+Update CUDA architecture list in build pipeline for 12.9.1 wheels,26592,internal,Dependencies,Exclude,Build pipeline infrastructure change only
+Update Dockerfile and install runai-model-streamer[gcs] package,26464,internal,Dependencies,Exclude,Docker internal change for specific integration
+Update GLM-4.5 Doc transformers version,25830,internal,Documentation,Exclude,Documentation update only
+Update launch_bounds_utils.h for correct compile on Multiple Cuda Arch - PTXAS out of range Warning,25843,internal,Engine Core,Exclude,Compilation fix without user impact
+Update PyTorch to 2.9.0+cu129,24994,Updated PyTorch dependency to 2.9.0 with CUDA 12.9 support,Dependencies,Include,Major dependency update affecting compatibility and requiring Python 3.10+
+Update release pipeline for PyTorch 2.9.0,27303,internal,Dependencies,Exclude,Release infrastructure change only
+update to latest deepgemm for dsv3.2,25871,Performance improvements for DeepSeek v3.2,Hardware & Performance,Include,Performance optimization for specific model through library update
+Update to Transformers `v4.56.2`,24638,Updated Transformers library to v4.56.2,Dependencies,Include,Major dependency update affecting model compatibility
+Update troubleshooting.md and remind VLLM_TRACE_FUNCTION usage,27069,internal,Documentation,Exclude,Documentation update only
+Updated TRL integration docs,25684,internal,Documentation,Exclude,Documentation update only
+Updated xgrammar backend to not deny supported string formats,27253,Fixed structured output to accept previously denied valid string formats,API & Frontend,Include,Bug fix enabling broader structured output format support
+Upgrade Pydantic to v2.12.0 and remove hack for Python 3.13,26481,Upgraded Pydantic to v2.12.0 with improved Python 3.13 support,Dependencies,Include,Major dependency update with better Python 3.13 compatibility
+use combo kernel to fuse qk-norm and qk-rope,26682,Performance improvement through fused qk-norm and qk-rope kernel,Hardware & Performance,Include,Kernel fusion optimization reducing memory bandwidth
+use stringData in secret yaml to store huggingface token,25685,internal,Dependencies,Exclude,Deployment configuration detail
+Validate API tokens in constant time,25781,Security improvement for API token validation using constant-time comparison,API & Frontend,Include,Security enhancement preventing timing attacks
+Vectorize RMS norm variance using vectorize_read_with_alignment,26234,Performance improvement for RMS normalization through vectorization,Hardware & Performance,Include,Kernel optimization improving RMS norm performance
+vllm bench serve shows num of failed requests,26478,Benchmark tool now displays count of failed requests,API & Frontend,Include,CLI enhancement improving benchmark observability

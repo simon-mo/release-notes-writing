@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[P/D] NIXL Updates,25844,Updates to NIXL distributed serving system,Large Scale Serving & Performance,Borderline,Vague title - need to check PR for specific user-facing changes
+[Perf] Add H100 fused MoE config,25398,Performance tuning for MoE models on H100 GPUs,Hardware & Performance,Include,Hardware-specific performance optimization for H100
+[PERF] [Qwen3-next] Speed up gated RMSNorm,26207,Performance improvement for Qwen3-next model,Hardware & Performance,Include,Model-specific performance optimization for Qwen3-next
+[Perf] Add decode full-graph support to FlashInfer-MLA backend,26313,Enables CUDA graph for decode phase in MLA attention,Engine Core,Include,Significant performance feature for MLA models
+[Perf] Cache vllm.env.__getattr__ result to avoid recomputation,26146,internal,Refactoring,Exclude,Internal caching optimization without user-visible impact
+[perf] Enable concurrent execution of shared_experts and selected_experts in qwen3-next,27578,Concurrent execution of expert types for better performance in Qwen3-next,Hardware & Performance,Include,Significant dual-stream performance improvement for Qwen3-next
+[Perf] Exploit out-of-band buffers in shm_broadcast,26961,Optimization for distributed communication,Large Scale Serving & Performance,Borderline,Internal optimization - unclear if user-visible performance gain
+[Perf] Fix and reapply move apply w8a8 block fp8 linear to class,25696,internal,Refactoring,Exclude,Code organization fix for FP8 quantization
+[Perf] Optimize reshape_and_cache CUDA Kernel,25955,Improved KV cache kernel performance,Engine Core,Include,Core kernel optimization affecting all models
+[PERF] Qwen3-next MTP speedup (change bool mask indexing to index_select / index_copy to reduce d2h),26437,Reduces device-to-host transfers for Qwen3-next MTP,Hardware & Performance,Include,Performance optimization reducing GPU-CPU synchronization for Qwen3-next
+[Perf] Remove hardcoded num_warps=1,26183,internal,Refactoring,Exclude,Minor kernel tuning parameter fix
+[perf] Use CPU tensor to reduce GPU->CPU sync,25884,Reduces GPU-CPU synchronization overhead,Engine Core,Include,Performance optimization reducing sync points
+[Perf][Async Scheduling] Remove CPU->GPU sync in dummy_run,27455,Removes unnecessary synchronization in async scheduling,Engine Core,Include,Performance improvement for async scheduling mode
+[Perf][Easy] Early stop in request_block_hasher,26112,internal,Refactoring,Exclude,Minor optimization in internal hashing logic
+[Performance] Dual stream execution of shared_experts and selected_experts inside FusedMoE,26440,Enables concurrent execution of expert types in MoE models,Hardware & Performance,Include,Significant performance feature for MoE models via dual streams
+[Performance][LoRA] add context varying params to 'do_not_specialize' in fused moe lora,27445,internal,Engine Core,Exclude,Internal fix for kernel specialization with LoRA
+[Platform] allow platform to init dp group,22243,internal,Engine Core,Exclude,Platform extensibility without direct user impact
+[Platform][CI] Added OOT platform interface e2e test that running on Ascend NPU,25470,internal,Testing,Exclude,Test infrastructure for Ascend NPU platform
+[Plugin] Make plugin group clear,26757,internal,Refactoring,Exclude,Code cleanup for plugin system
+[Prefix Cache] Use LoRA name for consistent KV-cache block hashing,27211,Fixes prefix caching correctness when using LoRA adapters,Engine Core,Include,Important correctness fix for LoRA + prefix caching interaction

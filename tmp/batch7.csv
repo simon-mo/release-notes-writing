@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[EPLB] Support ernie4.5-moe,22100,New model support for Ernie 4.5 MoE model,Model Support,Include,New model support is always included per guidelines
+[FA/Chore] Bump vllm-flash-attention,25537,Updated flash-attention dependency version,Dependencies,Borderline,Dependency bump may include performance improvements or bug fixes but unclear without PR details
+[Feat] Adds runai distributed streamer,27230,Integration with Run:ai for distributed model streaming,Large Scale Serving & Performance,Include,New integration enabling distributed serving infrastructure
+[Feature] Add process_weights_after_loading to AttentionImpl,26870,New hook allowing custom weight processing after model loading,API & Frontend,Borderline,Extension point for advanced users/plugin developers - limited general user impact
+[Feature] Add support for naver/splade-v3 (BERT-based sparse embedding model),26339,New model support for SPLADE-v3 sparse embedding model,Model Support,Include,New embedding model support - always included per guidelines
+[Feature] Batch Invariant for R1 TP 8 on Blackwell,27229,Batch invariance optimization for Blackwell GPUs with TP=8,Hardware & Performance,Include,Blackwell hardware support is significant user-facing feature
+[Feature] Batch Invariant: Support DeepGEMM and Blackwell,27127,Extended batch invariance support to DeepGEMM kernels on Blackwell,Hardware & Performance,Include,Performance optimization for new hardware architecture
+[Feature] Change cache.py with pydantic validation,26390,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Change vllm.py with pydantic validation,26726,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] default --extra-body param to disable thinking in vllm bench serve,26784,CLI enhancement to disable thinking tokens in benchmarking by default,API & Frontend,Include,User-facing CLI improvement affecting benchmark behavior
+[Feature] Enable E8M0 by Default on Hopper for DeepGEMM 5% E2E throughput improvement,26197,5% end-to-end throughput improvement on Hopper GPUs via E8M0 format,Hardware & Performance,Include,Measurable performance improvement (5%) with default behavior change
+[Feature] Migrate DeepGEMM API from get_m_alignment_for_contiguous_layout to get_mk_alignment_for_contiguous_layout,26935,API change for DeepGEMM alignment configuration,API & Frontend,Exclude,Internal API refactoring for kernel developers not end users
+[Feature] publisher default set zmq in kv_event config,26915,Changed default publisher to ZMQ for KV event configuration,Engine Core,Borderline,Default configuration change but affects primarily KV connector users
+[Feature] Pydantic validation for speculative.py,27156,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Use pydantic validation in lora.py and load.py configs,26413,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature] Use pydantic validation in parallel.py config,26417,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[FEATURE]: Use pydantic validation in multimodal.py config,26629,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature]: Use pydantic validation in observability.py config,26637,Internal refactoring for better config validation,Refactoring,Exclude,Internal code quality improvement without significant user impact
+[Feature][Kernel]FusedMoE LoRA,21229,LoRA support for MoE models via FusedMoE kernels,Quantization,Include,Enables LoRA adapters with MoE models - significant feature combination
+[Feature][OCP MX] Support mxfp6 and mixed mxfp6-mxfp4,21166,New quantization format support for MXFP6 and mixed MXFP6/MXFP4,Quantization,Include,New quantization format support enabling more flexible precision options

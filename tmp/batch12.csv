@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[Model] Add support for LightOnOCR,26916,New OCR model support,Model Support,Include,New model support adds user-facing capability
+[Model] Add support for ModernBertForTokenClassification,26340,New token classification model support,Model Support,Include,New model architecture variant for token classification tasks
+[Model] Allow passing custom number of max tiles to Nano 2 VL,26403,Configurable max tiles parameter for Nano 2 VL model,Model Support,Include,User-facing configuration option for multimodal model flexibility
+[Model] Always use Transformers backend for PaliGemma and Gemma3-MM,26715,Backend implementation change for PaliGemma and Gemma3-MM,Model Support,Borderline,Backend change may affect behavior/performance but unclear user impact
+[Model] Apply shared experts overlap optimization to all models with shared experts,26145,Performance optimization for MoE models with shared experts,Hardware & Performance,Include,Performance improvement applicable to multiple models with shared experts
+[Model] CLIP Embedding Support,26010,New CLIP embedding model support,Model Support,Include,New embedding model type for vision tasks
+[Model] Define merge_by_field_config MM interface (R-T),26260,Internal interface definition,Refactoring,Exclude,Internal refactoring with no direct user impact
+[Model] Define merge_by_field_config MM interface (U-Z),26261,Internal interface definition,Refactoring,Exclude,Internal refactoring with no direct user impact
+[Model] Deprecate `merge_by_field_config=False`,27551,Deprecation of merge_by_field_config=False parameter,API & Frontend,Include,Breaking change - deprecation affects users who set this to False
+[Model] EVS support for nano_nemotron_vl,26269,Enhanced Video Streaming support for Nano Nemotron VL,Model Support,Include,New feature support for multimodal model
+[Model] Fix Skywork R1V mlp,26673,Bug fix for Skywork R1V model MLP layer,Model Support,Exclude,Small bug fix for specific model
+[Model] Fix Qwen3VL and Qwen3Omni after torch.compile changes,27705,Bug fix to restore functionality after torch.compile changes,Model Support,Exclude,Bug fix to restore compatibility
+[Model] Fix Qwen3VL mm mapping,27027,Bug fix for Qwen3VL multimodal mapping,Model Support,Exclude,Bug fix for specific model
+[Model] Fixed stream generator for gpt-oss + spec-decoding,26027,Bug fix for streaming with speculative decoding,API & Frontend,Exclude,Bug fix without new functionality
+[Model] Gemma3: Fix GGUF loading and quantization,26189,Enables GGUF quantization support for Gemma3,Model Support,Borderline,Bug fix that enables quantization format - may be significant if previously broken
+[Model] Introduce Kimi Linear to vLLM,27809,New Kimi model support,Model Support,Include,New model support
+[Model] Lfm2Moe,26344,New Lfm2Moe model support,Model Support,Include,New MoE model support
+[Model] Move `vision_feature_select_strategy` into `resolve_visual_encoder_outputs`,25938,Internal code refactoring,Refactoring,Exclude,Code refactoring without user-facing impact
+[Model] MTP fallback to eager for DeepSeek v32,25982,Internal fallback behavior for DeepSeek v32,Model Support,Exclude,Internal optimization fallback without user-facing impact
+[Model] Remove MotifForCausalLM,25866,Removal of Motif model support,Model Support,Include,Breaking change - model removal affects users relying on this model

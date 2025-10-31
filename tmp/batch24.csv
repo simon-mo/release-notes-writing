@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+Disable FlashInfer sampler by default,26859,Default behavior change - FlashInfer sampler now disabled by default,Engine Core,Include,Changes default behavior affecting all users
+disable graph partition in custom op,26952,internal,Engine Core,Exclude,Internal implementation detail for torch.compile custom operations
+docs: wrong command in structured_outputs README,26677,internal,Documentation,Exclude,Minor documentation typo fix
+Don't allow `typos` to fix by default,26785,internal,Testing,Exclude,Development tooling configuration change
+EAGLE 3: Fix preamble so that measured speedup over Eagle 1 becomes 32% instead of 5% on MTBench,25916,EAGLE 3 speculative decoding now achieves 32% speedup over EAGLE 1 on MTBench (previously only 5%),Engine Core,Include,Significant performance improvement with concrete metrics (32% speedup)
+Enable `RMSNorm` substitution for Transformers backend,26353,RMSNorm optimization for models using Transformers backend,Engine Core,Borderline,Performance optimization for Transformers backend but unclear user impact magnitude
+Feature/video support in random mm dataset,25963,internal,Testing,Exclude,Benchmark dataset infrastructure for testing
+Granite 4.0 quark quantization support,26944,Adds quark quantization support for Granite 4.0 models,Quantization,Include,New quantization method support for specific model family
+Ignore large reformatting PRs in `git blame`,26690,internal,Refactoring,Exclude,Development tooling for git blame
+Install pre-built xformers-0.0.32.post2 built with pt-2.9.0,27598,Xformers 0.0.32.post2 pre-built binaries for PyTorch 2.9.0 compatibility,Dependencies,Include,Important dependency update for PyTorch 2.9 compatibility
+Kernel-override Determinism [1/n],25603,Deterministic execution support for kernel overrides,Engine Core,Borderline,Adds determinism support but unclear scope and user impact
+kernels/moe test pruning,27053,internal,Testing,Exclude,Test cleanup and pruning
+llama4_vision_rope: add HIP override to accept (q, k) and avoid (positions, q, k) mismatch,26790,Fixes Llama 4 Vision rotary embeddings on AMD/ROCm hardware,Hardware & Performance,Borderline,Platform-specific fix for AMD users but may be critical for that platform
+Lower severity of log when model info cache misses due to exception,26917,internal,Refactoring,Exclude,Logging verbosity adjustment
+Mirroring changes in test-pipeline.yaml into test-amd.yaml,27242,internal,Testing,Exclude,Test infrastructure synchronization
+Mirroring the test definitions (2025-10-22),27362,internal,Testing,Exclude,Test infrastructure synchronization
+Move query quantization to attention layer for Flashinfer & Triton,26534,internal,Quantization,Exclude,Internal refactor of quantization implementation without user-facing changes
+Move`VllmConfig` from `config/__init__.py` to `config/vllm.py`,25271,internal,Refactoring,Exclude,Code organization refactor
+Nemotron Nano V2 VL + EVS Video Support,27107,Adds support for Nemotron Nano V2 VL model with EVS video support,Model Support,Include,New vision-language model with video capabilities
+Notice for deprecation of AutoAWQ,26820,AutoAWQ quantization format deprecated in favor of other quantization methods,Dependencies,Include,Important deprecation notice for users relying on AutoAWQ

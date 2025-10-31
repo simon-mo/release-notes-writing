@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+"[Doc] Add documentation for vLLM continuous benchmarking and profiling",25819,internal,Documentation,Exclude,Documentation addition only
+"[Doc] add KAITO to integrations",25521,internal,Documentation,Exclude,Documentation addition only
+"[doc] add Volcengine as a compute sponsor",26477,internal,Documentation,Exclude,Documentation addition only
+"[Doc] Edited minor typo",26266,internal,Documentation,Exclude,Minor typo fix
+"[Doc] Fix links to GH projects",27530,internal,Documentation,Exclude,Link fix only
+"[Doc] Fix minor issues in docs/design/metrics.md",27436,internal,Documentation,Exclude,Minor documentation fix
+"[Doc] Fix numbering sequence in prefix caching",27357,internal,Documentation,Exclude,Documentation formatting fix
+"[Doc] Fixed shape description for fused_batched_moe.py",25668,internal,Documentation,Exclude,Documentation correction
+"[Doc] Improve MM Pooling model documentation",25966,internal,Documentation,Exclude,Documentation improvement only
+"[Doc] Polish example for torchrun dp",25899,internal,Documentation,Exclude,Documentation polishing
+"[Doc] Remove Molmo warning",27527,internal,Documentation,Exclude,Documentation update only
+"[Doc] ruff format remaining Python examples",26795,internal,Documentation,Exclude,Code formatting in docs
+"[Doc] ruff format some Python examples",26767,internal,Documentation,Exclude,Code formatting in docs
+"[Doc] Slight improvement to M2 and beyond",27554,internal,Documentation,Exclude,Documentation improvement
+"[DOC] Update production-stack.md",26177,internal,Documentation,Exclude,Documentation update
+"[DOC][FEATURES][CPU]update cpu feature for v1",27135,internal,Documentation,Exclude,Documentation update
+"[DOC][XPU]update feature parity with Intel GPU",26954,internal,Documentation,Exclude,Documentation update
+"[Docs] Add a start tag to build.inc.md",26747,internal,Documentation,Exclude,Documentation tag addition
+"[Docs] add docs for cuda graph v1",24374,internal,Documentation,Exclude,Documentation addition
+"[Docs] Add moe kernel features doc",25297,internal,Documentation,Exclude,Documentation addition

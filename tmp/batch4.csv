@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+"[CPU] fix the issue when the node is '-' cause json decode error.",26562,"Bug fix for JSON decode error on CPU backend",Hardware & Performance,Exclude,Small bug fix for edge case in CPU backend
+"[CPU] Refine batch reorder of CPU attention backend",26096,"Performance improvement for CPU attention backend batch reordering",Hardware & Performance,Borderline,Performance improvement for CPU users but no specific metrics provided
+"[cpu][fix] Fix onednn_mm crash on consecutive matmuls with same M,K,N and different dtype",27472,"Bug fix preventing crashes in oneDNN matmul operations",Hardware & Performance,Exclude,Bug fix for specific crash scenario
+"[cpu][perf] Accelerate unquantized-linear for AArch64 through oneDNN/ACL and weight prepack",25948,"Performance acceleration for AArch64 CPU using oneDNN/ACL with weight prepacking",Hardware & Performance,Include,Significant performance improvement for ARM CPU users
+"[cpu][perf] Fix low CPU utilization with VLLM_CPU_OMP_THREADS_BIND on AArch64",27415,"Fixes CPU utilization issue with VLLM_CPU_OMP_THREADS_BIND on AArch64",Hardware & Performance,Borderline,Performance fix for CPU thread binding on ARM that could significantly affect utilization
+"[Cuda2CPU][P/D] Add cuda2cpu support in NixlConnector",24690,"Enables CUDA to CPU KV transfer in disaggregated serving via NixlConnector",Large Scale Serving & Performance,Include,New infrastructure feature enabling heterogeneous CUDA-CPU deployments
+"[Data-parallel] Allow DP>1 for world_size > num_gpus on node (8)",26367,"Allows data parallelism when world size exceeds GPUs per node",Large Scale Serving & Performance,Include,Improves deployment flexibility for distributed scenarios
+"[DCP] Support Decode Context Parallel (DCP) for GQA with FlashAttention",24864,"Enables Decode Context Parallel for GQA models with FlashAttention",Large Scale Serving & Performance,Include,Major distributed inference feature for GQA models
+"[Deepseek v3.2] Optimize top_k_per_row",26763,"Performance optimization for DeepSeek v3.2 top-k operations",Hardware & Performance,Borderline,Model-specific optimization without metrics provided
+"[Deepseek v3.2] Remove extra logics in indexer",26465,"Internal cleanup of indexer logic",Refactoring,Exclude,Internal refactoring without user-facing impact
+"[Deepseek v3.2] Optimize indexer prefill chunking",25999,"Performance improvement for DeepSeek v3.2 prefill chunking",Hardware & Performance,Borderline,Model-specific optimization with unclear impact without metrics
+"[Deepseek-V3.2][Kernel] Integrate cuda indexer k cache gather",26456,"Kernel improvement for DeepSeek v3.2 KV cache gather operations",Hardware & Performance,Borderline,Kernel optimization likely improving performance but no metrics
+"[deepseek] add EP8 FusedMOE config for H200 and B200",26331,"Optimized FusedMoE configurations for DeepSeek models on H200 and B200 GPUs",Hardware & Performance,Include,Hardware-specific optimization for latest NVIDIA GPUs
+"[DeepSeek] Improve performance of DS MLA cache kernel",26132,"Performance improvement for DeepSeek MLA cache operations",Hardware & Performance,Borderline,Performance improvement but no specific metrics provided
+"[deepseek] kernel block size for UniformTypeKVCacheSpecs",26559,"Internal kernel configuration adjustment",Refactoring,Exclude,Internal configuration without clear user impact
+"[Deprecation] Deprecate `LLM.set_tokenizer`",26333,"API method LLM.set_tokenizer is now deprecated",API & Frontend,Include,API deprecation affecting users calling this method
+"[Distributed] Basic set of configuration for large EP deployment on GB200",27328,"Configuration support for large-scale expert parallel deployments on GB200",Hardware & Performance,Include,New hardware support for GB200 GPUs with EP
+"[DOC] [ROCm] Add ROCm quickstart guide",26505,"Documentation only",Documentation,Exclude,Documentation addition
+"[Doc] Add Cambricon MLU support",25942,"Documentation for Cambricon MLU hardware",Documentation,Borderline,May indicate new hardware support added - needs verification
+"[doc] add Context Parallel Deployment doc",26877,"Documentation only",Documentation,Exclude,Documentation addition

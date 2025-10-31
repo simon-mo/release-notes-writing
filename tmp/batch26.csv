@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+Run:ai model streamer add GCS package support,24909,Adds GCS package support for Run:ai model streaming,Dependencies,Borderline,Enables GCS storage backend for Run:ai users; depends on usage of Run:ai streaming
+scheduler.py: Update the name of the default scheduler.,26758,internal,Refactoring,Exclude,Just updating internal scheduler name; no functional impact
+Separate MLAAttention class from Attention,25103,internal,Refactoring,Exclude,Internal code refactoring for MLA attention; no user-facing changes
+Silu v2,25074,Potential performance improvement for SiLU activation,Hardware & Performance,Borderline,Could provide performance benefits but title unclear on magnitude; need PR details
+Stop mergify from keeping stale PRs alive,26169,internal,Testing,Exclude,CI/CD configuration change; not user-facing
+Support `set` in the CLI generation,27031,Adds support for set type in CLI argument generation,API & Frontend,Borderline,Small CLI UX improvement; enables set data type in command line
+Support Anthropic API /v1/messages Endpoint,22627,Adds compatibility with Anthropic's /v1/messages API endpoint,API & Frontend,Include,Major API feature enabling Anthropic API compatibility for vLLM
+Support block size of 256 used by Intel HPU,26883,Enables Intel HPU with block size of 256,Hardware & Performance,Include,Expands Intel HPU hardware compatibility with different KV cache block size
+Support expert parallel in Transformers backend,26162,Enables expert parallelism for MoE models in Transformers backend,Engine Core,Include,Significant feature enabling EP parallelism strategy for Transformers backend
+Support expert parallel load balancing in Transformers backend,26287,Adds load balancing for expert parallel in Transformers backend,Engine Core,Include,Performance improvement for expert parallel workloads
+support flashinfer_fp4 moe for 5090 gpu,26669,Enables FlashInfer FP4 MoE support for RTX 5090 GPU,Hardware & Performance,Include,Adds support for new RTX 5090 consumer GPU with FP4 quantization
+Support llama3 eagle3 head with llama4 verifier,25961,Enables Eagle3 speculative decoding with mixed Llama3/Llama4 models,Engine Core,Include,Enables cross-model version speculative decoding configuration
+Support RL online quantization with torchao,23014,Enables online quantization for RL workloads using torchao,Quantization,Include,New quantization method for reinforcement learning use cases
+Test Prompt Embeds/LoRA compatibility and Enable LoRA Support for OPT Models,25717,Adds LoRA adapter support for OPT model family,Model Support,Include,Extends LoRA functionality to OPT models
+Tidy `vllm/config/__init__.py` to only add classes and functions,26405,internal,Refactoring,Exclude,Code organization cleanup; no functional changes
+Update `Optional[x]` -> `x | None` and `Union[x, y]` to `x | y`,26633,internal,Refactoring,Exclude,Code modernization for type hints; no functional changes
+Update `pre-commit` hook versions,26591,internal,Testing,Exclude,Dev tooling update; not user-facing
+Update `ruff` pre-commit hooks version,26255,internal,Testing,Exclude,Dev tooling update; not user-facing
+Update base image to 22.04 (jammy),26065,Updates Docker base image from Ubuntu 20.04 to 22.04,Dependencies,Include,Important for users deploying via Docker; newer OS version with updated dependencies
+Update coveragerc and add codecov.yml for path fixes,26435,internal,Testing,Exclude,Testing infrastructure change; not user-facing

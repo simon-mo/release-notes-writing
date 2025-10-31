@@ -1,0 +1,21 @@
+title,pr_number,user_facing_impact,category,decision,reason
+[Log] Optimize Startup Log,26601,Improved startup logging output,Engine Core,Borderline,Logging improvements can enhance UX and debugging but impact may be minor
+[Log] Optimize Startup Log,26740,Further startup logging optimization,Engine Core,Borderline,Additional logging improvements - unclear if significant without checking PR
+[LoRA] LoRA cuda graph specialization,25914,Performance improvement for LoRA inference via CUDA graph specialization,Hardware & Performance,Include,Significant performance optimization for LoRA users
+[Lora]Load tuned multi-lora kernel configs from json files,26319,Enables loading pre-tuned multi-lora kernel configurations from JSON files,API & Frontend,Include,Adds configuration flexibility for multi-lora performance tuning
+[Mamba][KVCacheManager] Simplify kv cache manage logic for mamba + MTP,25119,internal,Refactoring,Exclude,Internal code simplification with no direct user-facing impact
+[Metrics] [KVConnector] Add connector prefix cache hit rate stats,26245,Added metrics tracking for KV connector prefix cache hit rates,Large Scale Serving & Performance,Include,New observability metrics help users monitor distributed serving performance
+[Metrics] Add test for multi-modal cache stats logging,26588,internal,Testing,Exclude,Test addition only - no user-facing changes
+[Metrics] Log multi-modal cache stats and fix reset,26285,Improved logging of multimodal cache statistics with bug fix,API & Frontend,Borderline,Better observability for multimodal models but might be minor enhancement
+[MLA] Bump FlashMLA,27354,Updated FlashMLA dependency version,Dependencies,Borderline,Dependency update - impact depends on changes in new FlashMLA version
+[MM] Add text-only mode for Qwen3-VL,26000,Added text-only inference mode for Qwen3-VL model,Model Support,Include,New feature allowing Qwen3-VL to run without vision inputs
+[MM] Move Qwen3Omni MRoPE impl to model file,26608,internal,Refactoring,Exclude,Code reorganization with no user-facing impact
+[MM] Optimize memory profiling for scattered multimodal embeddings,25810,Reduced memory overhead during profiling for multimodal models with scattered embeddings,Hardware & Performance,Include,Performance/memory optimization for multimodal model initialization
+[MM][Bugfix] Replace `PatchEmbed`'s conv3d to linear layer,27418,Fixed multimodal model implementation for better compatibility,Model Support,Borderline,Bug fix that may affect correctness or performance - should verify PR details
+[MM][Core] Decouple ViT backend from LM backend,27061,internal,Refactoring,Exclude,Architecture refactoring for better code organization - no user-facing impact
+[MM][Doc] Add documentation for configurable mm profiling,26200,internal,Documentation,Exclude,Documentation only - no functional changes
+[Model] Add DeepSeek-V3.1 reasoning parser (split from PR #24972),25589,Added reasoning output parsing support for DeepSeek-V3.1,Model Support,Include,New feature enabling reasoning/CoT output for DeepSeek-V3.1
+[Model] Add FlexOlmo model implementation,24923,Support for FlexOlmo model architecture,Model Support,Include,New model support - always include new models
+[Model] Add MoE support for NemotronH,25863,Added MoE (Mixture of Experts) support for NemotronH model,Model Support,Include,Significant new feature for NemotronH model
+[Model] Add num_cached_tokens for PoolingRequestOutput,27378,Added num_cached_tokens field to PoolingRequestOutput API,API & Frontend,Include,API enhancement providing cache statistics for pooling/embedding models
+[Model] Add reasoning_parser and tool_parser for Ernie45 thinking,25027,Added reasoning and tool calling parsers for Ernie45 model,Model Support,Include,New features enabling CoT reasoning and tool use for Ernie45

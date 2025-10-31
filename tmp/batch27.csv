@@ -1,0 +1,18 @@
+title,pr_number,user_facing_impact,category,decision,reason
+Update CUDA architecture list in build pipeline for 12.9.1 wheels,26592,internal,Dependencies,Exclude,Build pipeline infrastructure change only
+Update Dockerfile and install runai-model-streamer[gcs] package,26464,internal,Dependencies,Exclude,Docker internal change for specific integration
+Update GLM-4.5 Doc transformers version,25830,internal,Documentation,Exclude,Documentation update only
+Update launch_bounds_utils.h for correct compile on Multiple Cuda Arch - PTXAS out of range Warning,25843,internal,Engine Core,Exclude,Compilation fix without user impact
+Update PyTorch to 2.9.0+cu129,24994,Updated PyTorch dependency to 2.9.0 with CUDA 12.9 support,Dependencies,Include,Major dependency update affecting compatibility and requiring Python 3.10+
+Update release pipeline for PyTorch 2.9.0,27303,internal,Dependencies,Exclude,Release infrastructure change only
+update to latest deepgemm for dsv3.2,25871,Performance improvements for DeepSeek v3.2,Hardware & Performance,Include,Performance optimization for specific model through library update
+Update to Transformers `v4.56.2`,24638,Updated Transformers library to v4.56.2,Dependencies,Include,Major dependency update affecting model compatibility
+Update troubleshooting.md and remind VLLM_TRACE_FUNCTION usage,27069,internal,Documentation,Exclude,Documentation update only
+Updated TRL integration docs,25684,internal,Documentation,Exclude,Documentation update only
+Updated xgrammar backend to not deny supported string formats,27253,Fixed structured output to accept previously denied valid string formats,API & Frontend,Include,Bug fix enabling broader structured output format support
+Upgrade Pydantic to v2.12.0 and remove hack for Python 3.13,26481,Upgraded Pydantic to v2.12.0 with improved Python 3.13 support,Dependencies,Include,Major dependency update with better Python 3.13 compatibility
+use combo kernel to fuse qk-norm and qk-rope,26682,Performance improvement through fused qk-norm and qk-rope kernel,Hardware & Performance,Include,Kernel fusion optimization reducing memory bandwidth
+use stringData in secret yaml to store huggingface token,25685,internal,Dependencies,Exclude,Deployment configuration detail
+Validate API tokens in constant time,25781,Security improvement for API token validation using constant-time comparison,API & Frontend,Include,Security enhancement preventing timing attacks
+Vectorize RMS norm variance using vectorize_read_with_alignment,26234,Performance improvement for RMS normalization through vectorization,Hardware & Performance,Include,Kernel optimization improving RMS norm performance
+vllm bench serve shows num of failed requests,26478,Benchmark tool now displays count of failed requests,API & Frontend,Include,CLI enhancement improving benchmark observability
