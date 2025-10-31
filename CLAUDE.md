@@ -58,7 +58,9 @@
     * You should check each commit. They are put into rows in the CSV file. 
     * The CSV should have headers `title`, `pr number`, `user facing impact/summary`, `catgory`, `decision`, `reason`. Please brainstorm other fields as you see fit.
 `2-highlights-note-draft.md` is your draft highlights. 
-`3-highlights-note-edit.md` is the editted version of `2-highlights-note-draft.md`, that you should double and triple check. 
+`3-highlights-note-edit.md` is the editted version of `2-highlights-note-draft.md`, that you should double and triple check with the raw commits + analysis. You can leave any uncertainty and doubts in the file, and we will discuss them together. 
+
+In the end we don't want to miss any important changes. But also don't want to spam the notes with unnecessary details. 
 
 
 
