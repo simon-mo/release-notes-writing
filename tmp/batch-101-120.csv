@@ -1,0 +1,21 @@
+commit_number,title,pr_number,user_facing_impact,category,decision,reason
+101,[Docs] add Shanghai Meetup - 2025/10,27545,No user-facing impact,Documentation,IGNORE,Event announcement - not relevant to release notes
+102,[Docs] Add Toronto Meetup,25773,No user-facing impact,Documentation,IGNORE,Event announcement - not relevant to release notes
+103,[Docs] Edit HF Inference Endpoints documentation,26275,Minor documentation link improvement,Documentation,IGNORE,Small doc edit adding a link - not significant enough for release notes
+104,[Docs] Fix broken table in moe_kernel_features doc,26314,Fixes documentation formatting,Documentation,IGNORE,Doc formatting fix - no user-facing feature change
+105,[Docs] Have mergify leave a comment with the docs preview link,26412,No user-facing impact,Documentation,IGNORE,Infrastructure/tooling change for doc previews - not user-facing
+106,[Docs] Move build.inc into arm.inc,26862,No user-facing impact,Documentation,IGNORE,Doc organization/restructuring - no content change
+107,[Docs] Reduce custom syntax used in docs,27009,Documentation improvement,Documentation,IGNORE,Doc formatting improvement - no functional change
+108,[Docs] remove the incorrect `enable_reasoning` parameter,27550,Removes incorrect documentation for non-existent parameter,Documentation,BORDERLINE,Fixes misleading documentation that could confuse users - prevents users from trying to use a parameter that doesn't exist
+109,[Docs] Remove API Reference from search index,25949,Documentation search improvement,Documentation,IGNORE,Search index optimization - minor doc improvement
+110,[Docs] remove v1 column for embedding models,27446,Documentation cleanup,Documentation,IGNORE,Doc cleanup - no functional change
+111,[Docs] Replace `rst` style double-backtick with `md` single-backtick,27091,Documentation formatting,Documentation,IGNORE,Doc formatting change - no content change
+112,[Docs] Replace all explicit anchors with real links,27087,Documentation link improvement,Documentation,IGNORE,Doc improvement - better navigation but not release-worthy
+113,[docs] Resolve transcriptions API TODO,25446,Documentation completion,Documentation,IGNORE,Completes TODO in documentation - likely minor
+114,[docs] standardize Hugging Face env var to `HF_TOKEN` (deprecates `HUGGING_FACE_HUB_TOKEN`),27020,Deprecates HUGGING_FACE_HUB_TOKEN environment variable in favor of HF_TOKEN,Dependencies,INCLUDE,Deprecation notice - users should know to use HF_TOKEN instead of deprecated HUGGING_FACE_HUB_TOKEN
+115,[docs] Update v1 metrics design doc,27332,Design documentation update,Documentation,IGNORE,Design doc update - not user-facing release content
+116,[Docs][DBO] Add initial doc that describes the DBO implementation,26024,Adds documentation for Dual-Batch Overlap feature,Documentation,BORDERLINE,Documents existing DBO feature - helps users understand an existing capability but doesn't add new functionality
+117,[Document] Add ms-swift library to rlhf.md,27469,Adds ms-swift library to RLHF documentation,Documentation,IGNORE,Library reference addition - not a vLLM feature change
+118,[DP][ray] Support different VLLM_RAY_DP_PACK_STRATEGY,23849,Adds VLLM_RAY_DP_PACK_STRATEGY environment variable to configure rank placement for Ray-based data parallelism - fixes MoE deployments that require CUDA IPC,Large Scale Serving & Performance,INCLUDE,New configuration option for Ray DP - critical for MoE models like DeepSeek that require specific rank placement for CUDA IPC
+119,[DSA][MLA] Tiny refactor on DeepSeek to make it reusable for different backends,26656,Internal refactoring to make DeepSeek MLA attention work with different backends,Engine Core,IGNORE,Internal refactor - no immediate user-facing impact - prepares for future backend support
+120,[env] default nixl side port conflicts with kv-event zmq port,25056,Fixes port conflict between NixL and KV-event ZMQ services,Large Scale Serving & Performance,INCLUDE,Bug fix for port conflicts - affects users deploying with KV connector - prevents port binding failures
